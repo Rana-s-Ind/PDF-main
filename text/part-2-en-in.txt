@@ -1,0 +1,391 @@
+--- PAGE 1 ---
+Cisco Conﬁdential 
+Audio ﬁle 
+Part 2.mp4 
+Transcript 
+00:00:02 Speaker 1 
+OK, so review compatibility, as we discussed, you need to make sure that the version to 
+which you are trying to upgrade to matches or the requirements that are mentioned in that 
+particular version is something that you already have. 
+00:00:20 Speaker 1 
+So for example, if you were upgrading from 3.0 to 3.4 or 5. 
+00:00:25 Speaker 1 
+And if the 3.45 version needs the RAM to be, let's say of 32 GB, then make sure that you 
+have those resources. 
+00:00:33 Speaker 1 
+Because if you are going to upgrade to a version and you do not match the resources that 
+that version needs, then your server might not work efficiently. 
+00:00:46 Speaker 1 
+So make sure that you review these compatibility requirements, not only 
+00:00:52 Speaker 1 
+compatibility requirements where of the I server where you're going to upgrade. 
+00:00:57 Speaker 1 
+But it's also important that let's say if you have other servers in your network, for example, 
+DNAC or WLC, other version, other products, then make sure that the version that you're 
+running 
+00:01:14 Speaker 1 
+of those products are compatible with the version of eyes that you're planning to upgrade 
+to, right?
+
+--- PAGE 2 ---
+Cisco Conﬁdential 
+00:01:20 Speaker 1 
+Because many a times when when these versions are not compatible of a Cisco of a 
+different Cisco product and eyes then integrations might break. 
+00:01:33 Speaker 1 
+So it's important that you that you check all of this. 
+00:01:37 Speaker 1 
+OK, the the next is validate licensing. 
+00:01:41 Speaker 1 
+Very important thing. 
+00:01:43 Speaker 1 
+In the older version of ICE we had a different licensing architecture. 
+00:01:48 Speaker 1 
+In the newer version there is a different licensing architecture and hence it's important that 
+you check the license requirement of any version that you want to upgrade to and take a 
+call on that. 
+00:02:02 Speaker 1 
+Now review open box. 
+00:02:06 Speaker 1 
+Many a times let's say 
+00:02:07 Speaker 1 
+you are on 3.0 and you are planning to go to 3.33.4, the 3.33.4 version might have a bug on 
+it, which might cause some sort of impact, right? 
+00:02:22 Speaker 1 
+And hence it's important that you go to the release note of that particular version. 
+00:02:27 Speaker 1 
+Let's say you're upgrading to 3.4 in our example. 
+00:02:30 Speaker 1
+
+--- PAGE 3 ---
+Cisco Conﬁdential 
+So I'll probably go to 3.4 release note and check what are the open 
+00:02:35 Speaker 1 
+defects on that particular version. 
+00:02:38 Speaker 1 
+Now many of these defects will be ﬁxed in particular patches, but then other than that, 
+there could be some defects which are still open and not ﬁxed in any patch. 
+00:02:48 Speaker 1 
+So make sure that you go and have a look at it and make a note of it so that you know what 
+could be the impact just in case if you upgrade and go to 3.4. 
+00:02:59 Speaker 1 
+Now, detailed recommendation, you can engage the Cisco CX services to understand the 
+exact, I mean, to get a clear understanding of what these recommendations are. 
+00:03:16 Speaker 1 
+OK, now if you remember the ﬁrst step in 
+00:03:22 Speaker 1 
+the upgrade was validating the upgrade path or identifying the upgrade path. 
+00:03:27 Speaker 1 
+Now here there are two scenarios. 
+00:03:30 Speaker 1 
+There are two types of upgrade paths. 
+00:03:33 Speaker 1 
+One is single step upgrade and the other one is 2 step upgrade. 
+00:03:37 Speaker 1 
+For example, if you are planning to upgrade to 3.4 and if you are in version 3.1 currently, 
+then you can do a direct upgrade from 3.1 to 3.4. 
+00:03:50 Speaker 1
+
+--- PAGE 4 ---
+Cisco Conﬁdential 
+However, in two-step upgrade, as you can see on the right, if you are on 2.7 and you want to 
+upgrade to 3.4, then you cannot do a direct upgrade or a single-step upgrade. 
+00:04:02 Speaker 1 
+You have to go for a two-step upgrade. 
+00:04:05 Speaker 1 
+What it means is you will have to go from 2.7 to 3.1, 3.2, or 3.3, and from there, you have to 
+upgrade to 3.4, two-step. 
+00:04:18 Speaker 1 
+as per the word. 
+00:04:20 Speaker 1 
+Now that's because you cannot upgrade from any version to a particular version normally. 
+00:04:27 Speaker 1 
+So where do you check this? 
+00:04:28 Speaker 1 
+If you go to the upgrade guide, you'll see a section where it talks about from which version 
+you can do a direct upgrade. 
+00:04:36 Speaker 1 
+If your current version is not listed there, 
+00:04:39 Speaker 1 
+then you cannot do a direct upgrade. 
+00:04:41 Speaker 1 
+You have to do a step upgrade. 
+00:04:43 Speaker 1 
+So a two-step upgrade. 
+00:04:45 Speaker 1 
+So let's say if you are at 2.7 and you want to go to 3.4, as I mentioned, you will have to 
+upgrade to 3.1, 3.2, or 3.3, and then to 3.4.
+
+--- PAGE 5 ---
+Cisco Conﬁdential 
+00:04:54 Speaker 1 
+That means you will have to, at that point when you realize that you cannot do a single-step 
+upgrade, you have to identify to which version you will go. 
+00:05:03 Speaker 1 
+as part of the two step upgrade. 
+00:05:06 Speaker 1 
+Check the upgrade guide of that particular version, upgrade to that version and then go to 
+3.4. 
+00:05:13 Speaker 1 
+OK, I think this should be pretty much clear. 
+00:05:16 Speaker 1 
+We'll go to the next slide. 
+00:05:20 Speaker 1 
+Now I subgrade prepare your system for upgrade. 
+00:05:24 Speaker 1 
+The ﬁrst and the foremost thing is install latest patches. 
+00:05:27 Speaker 1 
+So in our example. 
+00:05:30 Speaker 1 
+We are considering of upgrading 3 dot. 
+00:05:32 Speaker 1 
+Let's say 3.1 to 3.4. 
+00:05:34 Speaker 1 
+So the ﬁrst step to I mean the ﬁrst step to consider is make sure that the latest patch of 3.1 
+is installed on ice and this is a very crucial step. 
+00:05:45 Speaker 1 
+Many of these times these patches have architectural DB level ﬁxes, right?
+
+--- PAGE 6 ---
+Cisco Conﬁdential 
+00:05:52 Speaker 1 
+And it's important that these ﬁxes. 
+00:05:55 Speaker 1 
+are installed on that particular version so that we don't see any problem while we actually 
+do the upgrade from 3.1 to 3.4. 
+00:06:05 Speaker 1 
+Second thing to remember is verify conﬁguration DB is compatible with new version. 
+00:06:12 Speaker 1 
+Provide an estimate for upgrade duration per node. 
+00:06:18 Speaker 1 
+URT run upgrade readiness tool and validate the data on secondary admin. 
+00:06:23 Speaker 1 
+Now what it really talks about is there is something called as upgrade readiness tool. 
+00:06:28 Speaker 1 
+Now this is sort of a small package, just like a patch. 
+00:06:34 Speaker 1 
+Let's say if you have a six node cluster and you're planning to upgrade from 3.1 to 3.4, what 
+you need to do is you need to go to the 
+00:06:43 Speaker 1 
+Site download ice download. 
+00:06:47 Speaker 1 
+We are upgrading to 3.4, right? 
+00:06:49 Speaker 1 
+So what you do is you go to 3.4 version. 
+00:06:52 Speaker 1 
+You ﬁnd what is the URT which is available that is upgrade readiness tool which is available. 
+00:06:58 Speaker 1
+
+--- PAGE 7 ---
+Cisco Conﬁdential 
+Download that upgrade readiness tool, put it in the put it into one of the repositories. 
+00:07:06 Speaker 1 
+OK. 
+00:07:07 Speaker 1 
+And then go to the secondary admin and run the command application install URT the 
+repository name URT in the sense the URT ﬁle name which you downloaded from the Cisco 
+side right and run it on the secondary admin right. 
+00:07:27 Speaker 1 
+Once you run it, it is going to run. 
+00:07:30 Speaker 1 
+It is going to clone your DB. 
+00:07:32 Speaker 1 
+run the DB upgrade there and then give you a sort of report on what all things you need to ﬁx 
+before you actually do an upgrade. 
+00:07:42 Speaker 1 
+So this is sort of a step wherein it checks your DB and everything and tell you whether the 
+upgrade will really be successful or not. 
+00:07:50 Speaker 1 
+Now many a times, as I mentioned, it will give you a report and in those reports you will see 
+some certiﬁcates which are expired. 
+00:07:57 Speaker 1 
+those sort of information. 
+00:07:58 Speaker 1 
+It might give you some DB level issues if there is anything corruption that is there. 
+00:08:03 Speaker 1 
+And if you see DB level corruption, anything of that sort, you can open a case with TAC to 
+get that problem ﬁxed, right? 
+00:08:14 Speaker 1
+
+--- PAGE 8 ---
+Cisco Conﬁdential 
+So how URT helps is rather than you getting into an upgrade and then having problems, it 
+helps you to identify the issues that are currently there in the DB or anything. 
+00:08:24 Speaker 1 
+which you can ﬁx using the Cisco tax help and then actually do the upgrade, right? 
+00:08:31 Speaker 1 
+So this is a very important step. 
+00:08:35 Speaker 1 
+The third step is delete expired certiﬁcates, purge inactive endpoints and guest accounts, 
+purge M&T node operational data using purge data now option, right? 
+00:08:49 Speaker 1 
+You can do it 
+00:08:51 Speaker 1 
+using the GUI method, right? 
+00:08:54 Speaker 1 
+Or you can use the CLI method also. 
+00:08:58 Speaker 1 
+Now why is this important? 
+00:09:00 Speaker 1 
+Upgrades fail if you have expired certiﬁcates, so it's important that you delete these 
+certiﬁcates which are expired. 
+00:09:08 Speaker 1 
+How you can ﬁgure out these certiﬁcates which are expired? 
+00:09:12 Speaker 1 
+If you run a health check on your ICE UI, it will 
+00:09:18 Speaker 1 
+do the health check automatically and if you give, it will give you a list of problems that are 
+there.
+
+--- PAGE 9 ---
+Cisco Conﬁdential 
+00:09:23 Speaker 1 
+You can follow each of those problems and try to ﬁx it. 
+00:09:27 Speaker 1 
+However, if you are unable to, again, reach out to Cisco Tag, they'll help you to ﬁx it. 
+00:09:33 Speaker 1 
+Now, purge inactive endpoints and guest accounts. 
+00:09:37 Speaker 1 
+This is also very important. 
+00:09:40 Speaker 1 
+As you know, the ICE stores endpoint information in the database. 
+00:09:45 Speaker 1 
+Now, 
+00:09:46 Speaker 1 
+ISE capability to handle endpoint information is limited and it's clearly mentioned in the ISE 
+performance and scaling document. 
+00:09:59 Speaker 1 
+Let's say if you have high number of endpoints data which are stored in your database, then 
+the upgrade will take time. 
+00:10:08 Speaker 1 
+Plus the upgrade might fail as well. 
+00:10:10 Speaker 1 
+So it's important that you do check the number of inactive endpoints that are there, guest 
+accounts that are there, and then purge them and clear the database based on the data 
+which is not needed. 
+00:10:27 Speaker 1 
+Purge MNT operational data. 
+00:10:29 Speaker 1
+
+--- PAGE 10 ---
+Cisco Conﬁdential 
+Operational data is statistical data which is available 
+00:10:34 Speaker 1 
+which is which is collected by your IS node. 
+00:10:38 Speaker 1 
+Sometimes if the operational data information is too big, right, then it the the upgrade of 
+that particular MNT node might fail as well, right? 
+00:10:52 Speaker 1 
+So it's important that you purge operational data and only keep what is needed. 
+00:11:00 Speaker 1 
+the operational data which is saved by default. 
+00:11:04 Speaker 1 
+Maybe I'm not sure we should check the documents, but it could be around 180 days or 
+something. 
+00:11:11 Speaker 1 
+Now let's say if your company policies allows you to retain data of let's say last 30 days or 
+90 days, then you can actually purge the 
+00:11:21 Speaker 1 
+remaining data which is already collected and then go ahead with the upgrade. 
+00:11:25 Speaker 1 
+The idea is to reduce the database size so that the upgrade is successful and smooth and 
+faster, right? 
+00:11:39 Speaker 1 
+Next is backup. 
+00:11:41 Speaker 1 
+Now it's very important that you collect a backup of your current cluster before you go 
+ahead with the upgrade. 
+00:11:47 Speaker 1
+
+--- PAGE 11 ---
+Cisco Conﬁdential 
+If you really look at 
+00:11:49 Speaker 1 
+There are two types of backup, conﬁguration backup and operational backup. 
+00:11:53 Speaker 1 
+It's important that you take these backup before you get into the upgrade. 
+00:11:59 Speaker 1 
+Network device endpoints CSV ﬁle. 
+00:12:02 Speaker 1 
+You can take a backup of your network devices information and endpoints information. 
+00:12:09 Speaker 1 
+This is endpoints information in a dot CSV ﬁle. 
+00:12:13 Speaker 1 
+Export certiﬁcates. 
+00:12:15 Speaker 1 
+Now certiﬁcates are not part of the conﬁguration. 
+00:12:18 Speaker 1 
+backup and hence it's important that you collect you export these certiﬁcates separately 
+before you get into the upgrade process. 
+00:12:34 Speaker 1 
+Now many times after the upgrade, the credentials which you use to integrate eyes with 
+Active Directory or MDM or any other server might get lost. 
+00:12:44 Speaker 1 
+And hence it's important that you make a note of those credentials before you plan for an 
+upgrade. 
+00:12:51 Speaker 1 
+Health check. 
+00:12:52 Speaker 1
+
+--- PAGE 12 ---
+Cisco Conﬁdential 
+As I mentioned during the third point that is delete expiry certiﬁcates, it's important that 
+you do a health check. 
+00:12:59 Speaker 1 
+The health check gives you results of around 7 or 8 parameters and it clearly points out 
+what issues that are there currently with the I server. 
+00:13:10 Speaker 1 
+Look at them, try to ﬁx them based on the instructions that are given there. 
+00:13:15 Speaker 1 
+However, if there are problems, please reach out to. 
+00:13:20 Speaker 1 
+The last thing that we should consider is disabling PAN failover and scheduled backup. 
+00:13:26 Speaker 1 
+We don't want any scheduled backup to be going on while the upgrade is in process and 
+then make sure that you disable it. 
+00:13:33 Speaker 1 
+before the upgrade. 
+00:13:34 Speaker 1 
+Disable PAN failover. 
+00:13:36 Speaker 1 
+Now PAN failover is nothing but promoting a secondary admin to be the primary admin in 
+scenarios where the primary admin is not responding or not working. 
+00:13:48 Speaker 1 
+So this is an automatic feature. 
+00:13:52 Speaker 1 
+There is an option 
+00:13:56 Speaker 1
+
+--- PAGE 13 ---
+Cisco Conﬁdential 
+To disable, there is an option to enable pan failover wherein the if the primary admin does 
+not respond, then that will be detected automatically and the secondary admin will 
+become the primary. 
+00:14:09 Speaker 1 
+Make sure that this feature is disabled before you plan for an upgrade. 
+00:14:16 Speaker 1 
+Will quickly look into upgrade methods right now as mentioned in the. 
+00:14:21 Speaker 1 
+Upgrade guide right? 
+00:14:23 Speaker 1 
+There are three methods GUI, CLI, backup and restore. 
+00:14:28 Speaker 1 
+OK, now upgrade Cisco ISE using backup and restore procedure. 
+00:14:34 Speaker 1 
+As I mentioned, backup and restore. 
+00:14:36 Speaker 1 
+It's what it means is let's say if you have a six node cluster and if you want to use the 
+backup restore method and what you do is you. 
+00:14:44 Speaker 1 
+take a conﬁguration backup from the primary admin. 
+00:14:48 Speaker 1 
+You build a new ICE server. 
+00:14:50 Speaker 1 
+Let's say you build a new ICE server with 3.4 version. 
+00:14:55 Speaker 1 
+In our example, we are upgrading from 3.1 to 3.4. 
+00:14:58 Speaker 1
+
+--- PAGE 14 ---
+Cisco Conﬁdential 
+So you build a brand new ICE version.

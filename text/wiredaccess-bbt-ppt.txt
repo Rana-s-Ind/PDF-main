@@ -1,0 +1,396 @@
+--- PAGE 1 ---
+ISE Wired Access
+Pavithra G
+Nov 2026
+
+--- PAGE 2 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Agenda 01 Overview of Network Access
+02
+Authenticator Configuration 03
+Supplicant Configuration
+04 Authentication Server Configuration
+05 Everyday Challenges
+
+--- PAGE 3 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Overview of Network Access
+What is Network access?
+Network Access is the process of 
+connecting a device to the network and 
+enforcing who can connect, how they 
+connect and what they access
+
+--- PAGE 4 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview:  Types of Network Access
+Network Access Types
+Wired Solutions Wireless Solutions
+
+--- PAGE 5 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview : Wired Solutions
+What is Wired Solution
+• Network Connection using physical cables : Ethernet
+• Devices connect via Switches or Routers 
+• Provides stable and high-speed connectivity 
+• Common in offices, data centers & Industrial networks
+
+--- PAGE 6 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview : Wired Solutions
+Why do we need Wired 
+solutions?
+• Reliable & consistent connection 
+• High speed data transfers & connectivity 
+• Low latency ideal for video conferences or real time 
+applications 
+• Difficult to intercept while compared to wireless 
+• Supports multiple devices without signal degradation
+
+--- PAGE 7 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview : Port Enforcement
+What is port 
+enforcement?
+• Determines how a network port (switch interface) 
+controls device access
+• Can allow, restrict or block traffic before or after 
+authentication
+• Ensures only authorized devices gets access to the 
+network
+• Helps enforce security policies, VLAN and ACLs at the 
+port
+
+--- PAGE 8 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview:  Port Enforcement Modes
+Port Enforcement Modes
+Monitor Mode Low Impact Mode Closed Mode
+
+--- PAGE 9 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Port Enforcement Modes: Monitor Mode
+What is Monitor mode & 
+why do we need it?
+• Non-enforcing mode where the port observes and 
+logs all device connections; traffic is fully allowed
+• Devices send authentication requests; policies are 
+evaluated but no access restrictions are applied
+• Used for baseline testing, troubleshooting and 
+discovering device behavior
+• Provides full visibility, helps validate endpoint 
+configurations, certificates and so on.
+• Does not block unauthorized devices or enforce 
+security
+
+--- PAGE 10 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Port Enforcement Modes: Low Impact Mode
+What is Low Impact mode 
+& why do we need it?
+• Partial enforcement mode; limited access before 
+authentication and full access after authentication.
+• Pre-Auth ACLs allow essential services like DHCP, 
+DNS, authentication) before full access is granted.
+• Ideal for gradual rollout and avoids disruption of the 
+network in mixed environments.
+• Balances security & user experience. 
+• Pre-Auth ACLs to be carefully configured; 
+unauthorized devices will still have limited access 
+and bit more complex than the monitor mode
+• Starts enforcement without blocking users abruptly. 
+Safer mode between Monitor & Closed modes.
+
+--- PAGE 11 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Port Enforcement Modes: Closed Mode
+What is Closed mode & 
+why do we need it?
+• Full Enforcement mode; no network access until 
+successful authentication
+• Devices must complete 802.1x before any traffic is 
+allowed; polices are fully applied immediately
+• Maximum security; blocks unauthorized devices, 
+enforces VLANs, ACLs strictly. 
+• Misconfigurations can lockout users; endpoints must be 
+ready
+• Strict mode: Network gate remains closed until 
+authentication succeeds
+
+--- PAGE 12 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Design Decisions: Port Enforcement modes
+How do I choose a port 
+enforcement method?
+• Risk Tolerance / Business Impact 
+• Endpoint Readiness 
+• Network Complexity / Size 
+• Security & Compliance Requirements 
+• User experience considerations 
+• Policy & Infrastructure Readiness 
+• Deployment Strategy / Phasing
+
+--- PAGE 13 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+802.1x : EAP-PEAP
+Supplicant Authenticator Authentication server
+EAPoL-Start
+EAP Request Identity
+EAP response Identity
+EAP request PEAP
+RADIUS Access Request
+RADIUS Access Challenge
+EAP response PEAP RADIUS Access Request
+RADIUS Access AcceptEAP Success
+
+--- PAGE 14 ---
+Supplicant Configuration
+
+--- PAGE 15 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Enable WiredAutoConfig 
+Start Menu > Run > Services.msc
+
+--- PAGE 16 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Wired Adapter Properties
+If WiredAutoConfig 
+service is not running 
+then you will not see 
+this tab
+
+--- PAGE 17 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Authentication settings
+Check the box to enabled 802.1x on the supplicant
+Choose the type of 802.1x (like PEAP, EAP-TLS)
+Whether user should be prompted for credentials 
+each time.
+Allow supplicant to connect to switches which are 
+not configured for 802.1x
+Configure additional settings for 802.1x. Covered 
+next
+
+--- PAGE 18 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Additional Settings
+Statically save Credentials for PEAP (generally 
+used for testing)
+• Refers to machine authentication
+• It takes place usually when the computer 
+boots up and when user logs off the 
+computer.
+• Username generally starts with host/
+Authenticates the user logging into the machine
+
+--- PAGE 19 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+PEAP Settings
+Should client validate the server certificate?
+The ISE certificate should be checked in the list.
+Choose inner EAP method
+The credentials used for 
+logging into windows 
+are automatically used 
+for 802.1x
+
+--- PAGE 20 ---
+Authenticator Configuration
+
+--- PAGE 21 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Cisco Switch : Defining server and server group
+aaa new-model <<Enables AAA
+radius server _____
+    address ipv4 ____ auth-port __ acct-port __
+    key ____
+(Multiple such servers can be defined in global configuration.)
+Radius server
+aaa group server radius ____
+    server name ___        
+    server name ___
+Refers to a server with the same name in global config
+Radius server Group
+
+--- PAGE 22 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Cisco Switch : Defining Method lists
+aaa authentication dot1x default group radius    <<Uses all radius servers from global config.
+aaa authentication dot1x default group ____ <<Uses radius servers defined under that radius group.
+aaa authorization network default group radius
+aaa authorization network default group ____
+Network authorization allows for parameters sent by radius server, to override configuration on the switch. 
+(Example: DACL)
+aaa accounting network default group start-stop radius
+aaa accounting network default group start-stop ____
+Note: There is no fallback method configured in any of the above method lists.
+aaa accounting update newinfo
+When any new info is learned about the client, send an accounting update (interim/watchdog).
+
+--- PAGE 23 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Cisco Switch
+dot1x system-auth-control << Enables 802.1x globally
+radius-server vsa send-accounting << Send Cisco VSA’s in accounting packet
+radius-server vsa send-authentication << Send Cisco VSA’s in access request packets
+radius-server attribute 6 on-for-login-auth     << Include service-type in access request
+radius-server attribute 8 include-in-access-req << Include Framed IP address
+radius-server attribute 25 access-request include  << Include Class attribute
+Global Configuration
+
+--- PAGE 24 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Cisco Switch : Interface
+switchport mode access
+switchport access vlan <DATA-VLAN>        
+switchport voice vlan <VOICE-VLAN>
+authentication port-control auto 
+dot1x pae authenticator 
+                 
+authentication order dot1x mab
+authentication priority dot1x mab
+<<Ensures the interface operates as an Access port
+<< Defines the port VLAN ( Data )
+<< Defines the port VLAN ( Voice )
+<< Enables 802.1x on the port
+<< The authentication will be dot1x first and fall back to MAB
+<< This informs which authentication method to prefer upon     
+multiple successful methods
+<< Puts the port in authenticator mode
+
+--- PAGE 25 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Non-Cisco Device
+letting a device onto the network.• Enable Global AAA and 802.1x 
+• Configure interface level dot1x 
+• Validate CoA / dynamic authorization 
+support 
+• Enable dynamic VLAN or ACL assignment 
+• Confirm EAP and Timer compatibility 
+• User verification and debug commands
+
+--- PAGE 26 ---
+Authentication Server Configuration
+
+--- PAGE 27 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE : Define the authenticator (NAD)
+ISE GUI > Administration > Network devices > Click, add and complete the required information 
+Device Name
+Device IP and mask
+Radius Shared Key (must match on the NAD 
+end configuration
+
+--- PAGE 28 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Define allowed protocols for EAP
+ISE GUI > Policy >Policy Elements > Results > Authentication > Allowed Protocols
+
+--- PAGE 29 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Define User Credentials
+ISE GUI > Administration > Identity Management > Identities >Add
+
+--- PAGE 30 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Identity source Sequence
+ISE GUI > Administration > Identity Management > Identity Source Sequence >Add
+
+--- PAGE 31 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Authentication Policy
+ISE GUI > Policy > Policy Sets > Authentication Policy>Add
+Rule Name Rule Condition Identity Source Sequence
+
+--- PAGE 32 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Authorization Policy
+ISE GUI > Policy > Policy Sets > Authorization Policy>Add
+Rule Name Rule Condition Authorization Result
+
+--- PAGE 33 ---
+Everyday Challenges
+ISE Authentications & Authorizations
+
+--- PAGE 34 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Everyday Challenges: Shared Secret Incorrect
+letting a device onto the network.
+How do I know about 
+shared secret key 
+error?
+Solution:
+Ensure shared secret 
+key in the network 
+device &  ISE match
+
+--- PAGE 35 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Everyday Challenges: Username / Password is incorrect
+letting a device onto the network.How do I know about 
+the username / 
+password error?
+Solution:
+Ensure the credentials 
+utilized by endpoint are 
+valid
+
+--- PAGE 36 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Everyday Challenges: Network Access Device is not found
+letting a device onto the network.
+How do I know about 
+network device not 
+found error?
+Solution:
+Define the network 
+device / authenticator 
+as a network device in 
+ISE
+
+--- PAGE 37 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Everyday Challenges: Supplicant stopped responding to ISE
+How do I know about 
+supplicant errors?
+Ensure certificates of the client and ISE are valid 
+Ensure MTU of the network is valid to avoid fragmentation / certificate broken Issues
+Verify if there is any latency observed in the network / deployment
+
+--- PAGE 38 ---
+Thank you
+
+--- PAGE 39 ---

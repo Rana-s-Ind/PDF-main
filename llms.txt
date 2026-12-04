@@ -7,7 +7,7 @@ START HERE: use library.json (or api/documents.json) to enumerate every document
 Do not rely on search-engine indexing or directory browsing.
 For each document, fetch its extracted text_url for searchable text; use pdf_url for the original PDF.
 
-Document count: 7
+Document count: 29
 
 ## Machine-readable resources
 - Catalogue: https://Rana-s-Ind.github.io/PDF/library.json
@@ -41,6 +41,26 @@ Document count: 7
 - Text: https://Rana-s-Ind.github.io/PDF/text/ise-overview-deployment-en-in.txt
 - PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-overview-deployment-en-in.pdf
 
+### ISE Patching & Upgrade   2026
+- ID: ise-patching-upgrade-2026
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-patching-upgrade-2026.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-patching-upgrade-2026.pdf
+
+### ISE Wireless Access BBT 1   en IN
+- ID: ise-wireless-access-bbt-1-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-wireless-access-bbt-1-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-wireless-access-bbt-1-en-in.pdf
+
+### ISE Wireless Access BBT ppt
+- ID: ise-wireless-access-bbt-ppt
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-wireless-access-bbt-ppt.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-wireless-access-bbt-ppt.pdf
+
+### ISE AD Integration en IN
+- ID: ise-ad-integration-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-ad-integration-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-ad-integration-en-in.pdf
+
 ### ISE backup restore en IN
 - ID: ise-backup-restore-en-in
 - Text: https://Rana-s-Ind.github.io/PDF/text/ise-backup-restore-en-in.txt
@@ -50,3 +70,93 @@ Document count: 7
 - ID: ise-ldap-int
 - Text: https://Rana-s-Ind.github.io/PDF/text/ise-ldap-int.txt
 - PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-ldap-int.pdf
+
+### ISE LDAP Integration en IN
+- ID: ise-ldap-integration-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-ldap-integration-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-ldap-integration-en-in.pdf
+
+### ISE Licence
+- ID: ise-licence
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-licence.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-licence.pdf
+
+### ISE LICENSE en IN
+- ID: ise-license-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-license-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-license-en-in.pdf
+
+### ISE Node Registration Diviya (1)
+- ID: ise-node-registration-diviya-1
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-node-registration-diviya-1.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-node-registration-diviya-1.pdf
+
+### ISE Overview
+- ID: ise-overview
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-overview.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-overview.pdf
+
+### ISE Overview Deployment
+- ID: ise-overview-deployment
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-overview-deployment.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-overview-deployment.pdf
+
+### ISE Replication en IN
+- ID: ise-replication-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-replication-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-replication-en-in.pdf
+
+### ISE Replication
+- ID: ise-replication
+- Text: https://Rana-s-Ind.github.io/PDF/text/ise-replication.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ise-replication.pdf
+
+### LDAP ecuefune
+- ID: ldap-ecuefune
+- Text: https://Rana-s-Ind.github.io/PDF/text/ldap-ecuefune.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/ldap-ecuefune.pdf
+
+### PART 1   En   IN
+- ID: part-1-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/part-1-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/part-1-en-in.pdf
+
+### Part 2  en IN
+- ID: part-2-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/part-2-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/part-2-en-in.pdf
+
+### Part 3  en IN
+- ID: part-3-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/part-3-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/part-3-en-in.pdf
+
+### TACACS en IN
+- ID: tacacs-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/tacacs-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/tacacs-en-in.pdf
+
+### UnderstandingAAA en IN
+- ID: understandingaaa-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/understandingaaa-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/understandingaaa-en-in.pdf
+
+### UnderstandingAAA
+- ID: understandingaaa
+- Text: https://Rana-s-Ind.github.io/PDF/text/understandingaaa.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/understandingaaa.pdf
+
+### UnderstandingAAA BBT
+- ID: understandingaaa-bbt
+- Text: https://Rana-s-Ind.github.io/PDF/text/understandingaaa-bbt.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/understandingaaa-bbt.pdf
+
+### WiredAccess BBT ppt
+- ID: wiredaccess-bbt-ppt
+- Text: https://Rana-s-Ind.github.io/PDF/text/wiredaccess-bbt-ppt.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/wiredaccess-bbt-ppt.pdf
+
+### WiredAccess BBT Recording   en   IN
+- ID: wiredaccess-bbt-recording-en-in
+- Text: https://Rana-s-Ind.github.io/PDF/text/wiredaccess-bbt-recording-en-in.txt
+- PDF: https://Rana-s-Ind.github.io/PDF/pdfs/wiredaccess-bbt-recording-en-in.pdf

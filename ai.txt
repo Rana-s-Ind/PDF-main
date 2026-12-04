@@ -7,8 +7,8 @@ Use library.json for structured metadata.
 Use the linked text_url for extracted document text.
 Use the linked pdf_url for the original PDF.
 
-Document count: 7
-Generated: 2026-12-03T10:10:45.087121+00:00
+Document count: 29
+Generated: 2026-12-04T05:34:24.848877+00:00
 
 ## Documents
 
@@ -47,6 +47,34 @@ Generated: 2026-12-03T10:10:45.087121+00:00
 - Extracted text: text/ise-overview-deployment-en-in.txt
 - Pages: 13
 
+### ISE Patching & Upgrade   2026
+- ID: ise-patching-upgrade-2026
+- Original filename: ISE Patching & Upgrade _ 2026.pdf
+- PDF: pdfs/ise-patching-upgrade-2026.pdf
+- Extracted text: text/ise-patching-upgrade-2026.txt
+- Pages: 16
+
+### ISE Wireless Access BBT 1   en IN
+- ID: ise-wireless-access-bbt-1-en-in
+- Original filename: ISE Wireless Access_BBT 1 - en-IN.pdf
+- PDF: pdfs/ise-wireless-access-bbt-1-en-in.pdf
+- Extracted text: text/ise-wireless-access-bbt-1-en-in.txt
+- Pages: 12
+
+### ISE Wireless Access BBT ppt
+- ID: ise-wireless-access-bbt-ppt
+- Original filename: ISE Wireless Access_BBT_ppt.pdf
+- PDF: pdfs/ise-wireless-access-bbt-ppt.pdf
+- Extracted text: text/ise-wireless-access-bbt-ppt.txt
+- Pages: 31
+
+### ISE AD Integration en IN
+- ID: ise-ad-integration-en-in
+- Original filename: ISE-AD_Integration-en-IN.pdf
+- PDF: pdfs/ise-ad-integration-en-in.pdf
+- Extracted text: text/ise-ad-integration-en-in.txt
+- Pages: 8
+
 ### ISE backup restore en IN
 - ID: ise-backup-restore-en-in
 - Original filename: ISE_backup_restore-en-IN.pdf
@@ -59,4 +87,130 @@ Generated: 2026-12-03T10:10:45.087121+00:00
 - Original filename: ISE_LDAP_Int.pdf
 - PDF: pdfs/ise-ldap-int.pdf
 - Extracted text: text/ise-ldap-int.txt
+- Pages: 18
+
+### ISE LDAP Integration en IN
+- ID: ise-ldap-integration-en-in
+- Original filename: ISE_LDAP_Integration-en-IN.pdf
+- PDF: pdfs/ise-ldap-integration-en-in.pdf
+- Extracted text: text/ise-ldap-integration-en-in.txt
+- Pages: 9
+
+### ISE Licence
+- ID: ise-licence
+- Original filename: ISE_Licence.pdf
+- PDF: pdfs/ise-licence.pdf
+- Extracted text: text/ise-licence.txt
+- Pages: 25
+
+### ISE LICENSE en IN
+- ID: ise-license-en-in
+- Original filename: ISE_LICENSE-en-IN.pdf
+- PDF: pdfs/ise-license-en-in.pdf
+- Extracted text: text/ise-license-en-in.txt
+- Pages: 10
+
+### ISE Node Registration Diviya (1)
+- ID: ise-node-registration-diviya-1
+- Original filename: ISE_Node Registration_Diviya (1).pdf
+- PDF: pdfs/ise-node-registration-diviya-1.pdf
+- Extracted text: text/ise-node-registration-diviya-1.txt
+- Pages: 27
+
+### ISE Overview
+- ID: ise-overview
+- Original filename: ISE_Overview.pdf
+- PDF: pdfs/ise-overview.pdf
+- Extracted text: text/ise-overview.txt
+- Pages: 29
+
+### ISE Overview Deployment
+- ID: ise-overview-deployment
+- Original filename: ISE_Overview_Deployment.pdf
+- PDF: pdfs/ise-overview-deployment.pdf
+- Extracted text: text/ise-overview-deployment.txt
+- Pages: 29
+
+### ISE Replication en IN
+- ID: ise-replication-en-in
+- Original filename: ISE_Replication-en-IN.pdf
+- PDF: pdfs/ise-replication-en-in.pdf
+- Extracted text: text/ise-replication-en-in.txt
+- Pages: 15
+
+### ISE Replication
+- ID: ise-replication
+- Original filename: ISE_Replication.pdf
+- PDF: pdfs/ise-replication.pdf
+- Extracted text: text/ise-replication.txt
+- Pages: 27
+
+### LDAP ecuefune
+- ID: ldap-ecuefune
+- Original filename: LDAP-ecuefune.pdf
+- PDF: pdfs/ldap-ecuefune.pdf
+- Extracted text: text/ldap-ecuefune.txt
+- Pages: 18
+
+### PART 1   En   IN
+- ID: part-1-en-in
+- Original filename: PART 1 - En - IN.pdf
+- PDF: pdfs/part-1-en-in.pdf
+- Extracted text: text/part-1-en-in.txt
+- Pages: 14
+
+### Part 2  en IN
+- ID: part-2-en-in
+- Original filename: Part 2 -en-IN.pdf
+- PDF: pdfs/part-2-en-in.pdf
+- Extracted text: text/part-2-en-in.txt
+- Pages: 14
+
+### Part 3  en IN
+- ID: part-3-en-in
+- Original filename: Part 3 -en-IN.pdf
+- PDF: pdfs/part-3-en-in.pdf
+- Extracted text: text/part-3-en-in.txt
+- Pages: 12
+
+### TACACS en IN
+- ID: tacacs-en-in
+- Original filename: TACACS-en-IN.pdf
+- PDF: pdfs/tacacs-en-in.pdf
+- Extracted text: text/tacacs-en-in.txt
+- Pages: 13
+
+### UnderstandingAAA en IN
+- ID: understandingaaa-en-in
+- Original filename: UnderstandingAAA-en-IN.pdf
+- PDF: pdfs/understandingaaa-en-in.pdf
+- Extracted text: text/understandingaaa-en-in.txt
+- Pages: 10
+
+### UnderstandingAAA
+- ID: understandingaaa
+- Original filename: UnderstandingAAA.pdf
+- PDF: pdfs/understandingaaa.pdf
+- Extracted text: text/understandingaaa.txt
+- Pages: 15
+
+### UnderstandingAAA BBT
+- ID: understandingaaa-bbt
+- Original filename: UnderstandingAAA_BBT.pdf
+- PDF: pdfs/understandingaaa-bbt.pdf
+- Extracted text: text/understandingaaa-bbt.txt
+- Pages: 15
+
+### WiredAccess BBT ppt
+- ID: wiredaccess-bbt-ppt
+- Original filename: WiredAccess_BBT_ppt.pdf
+- PDF: pdfs/wiredaccess-bbt-ppt.pdf
+- Extracted text: text/wiredaccess-bbt-ppt.txt
+- Pages: 39
+
+### WiredAccess BBT Recording   en   IN
+- ID: wiredaccess-bbt-recording-en-in
+- Original filename: WiredAccess_BBT_Recording - en - IN.pdf
+- PDF: pdfs/wiredaccess-bbt-recording-en-in.pdf
+- Extracted text: text/wiredaccess-bbt-recording-en-in.txt
 - Pages: 18

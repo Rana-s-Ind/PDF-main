@@ -1,0 +1,516 @@
+--- PAGE 1 ---
+Cisco Conﬁdential 
+Audio ﬁle 
+WiredAccess_BBT_Recording.mp4 
+Transcript 
+00:00:03 Speaker 1 
+Good day everyone. 
+00:00:04 Speaker 1 
+Here we are diving into ICE Wired Access to examine how we secure and manage our 
+physical network connections. 
+00:00:13 Speaker 1 
+Today we will walk through end to end process of securing network access. 
+00:00:19 Speaker 1 
+We will start with a high level overview before diving into speciﬁc conﬁgurations of 
+Supplicant Authenticator and Authentication Server. 
+00:00:28 Speaker 1 
+We will wrap up by discussing commons and real-world challenges and how to resolve 
+them. 
+00:00:33 Speaker 1 
+Let's get started. 
+00:00:36 Speaker 1 
+Overview of network access. 
+00:00:39 Speaker 1 
+At its core, network access is the gateway between a user's device and our digital 
+infrastructure. 
+00:00:46 Speaker 1 
+It isn't just about establishing a connection.
+
+--- PAGE 2 ---
+Cisco Conﬁdential 
+00:00:49 Speaker 1 
+It is about implementing a security framework to verify identities and authorize speciﬁc 
+permissions. 
+00:00:56 Speaker 1 
+By controlling the who, how, and what, we mitigate risk and ensure that only trusted users 
+and devices reach sensitive data. 
+00:01:07 Speaker 1 
+Network access types. 
+00:01:09 Speaker 1 
+We will begin by breaking down the primary method user employs to connect to our 
+infrastructure. 
+00:01:15 Speaker 1 
+There are primarily 2 methods, wired solutions and wireless solutions. 
+00:01:20 Speaker 1 
+While wired solutions provide the stability needed for high bandwidth tasks, wireless 
+solutions offer mobility essential for moving workspaces. 
+00:01:29 Speaker 1 
+Understanding these distinctions allows us to better manage security protocols, optimize 
+performance across the network. 
+00:01:37 Speaker 1 
+In this session, we will look into wired solutions. 
+00:01:43 Speaker 1 
+What is wire solution? 
+00:01:45 Speaker 1 
+Wired solution forms the backbone of our infrastructure it utilizes physical Ethernet cables 
+to link devices. 
+00:01:52 Speaker 1
+
+--- PAGE 3 ---
+Cisco Conﬁdential 
+By routing traffic to high-performance switches and routers, we eliminate any interference 
+and latency often found in wireless solutions. 
+00:02:01 Speaker 1 
+This architecture also ensures maximum stability and speed required for our most critical 
+environments, such as data centers and industrial hubs. 
+00:02:14 Speaker 1 
+Why do we need wired solutions? 
+00:02:16 Speaker 1 
+While wireless connectivity offers ﬂexibility, wired solutions provide the foundational 
+stability required for mission-critical operations. 
+00:02:25 Speaker 1 
+We prioritize wired infrastructure to eliminate signal interference and ensure maximum 
+throughput for data-heavy tasks. 
+00:02:33 Speaker 1 
+This setup is essential for latency-sensitive applications such as real-time video 
+conference, 
+00:02:39 Speaker 1 
+where any lag disrupts productivity. 
+00:02:42 Speaker 1 
+Furthermore, physical connection signiﬁcantly hardens our security by reducing risk of 
+remote interception. 
+00:02:52 Speaker 1 
+What is port enforcement? 
+00:02:54 Speaker 1 
+Port enforcement acts as the ﬁrst line of defense by controlling exactly how devices 
+connect towards switch interfaces. 
+00:03:02 Speaker 1
+
+--- PAGE 4 ---
+Cisco Conﬁdential 
+Rather than granting open access, we use this to ﬁlter traffic based on authentication 
+status. 
+00:03:08 Speaker 1 
+It ensures only veriﬁed devices enter the network. 
+00:03:12 Speaker 1 
+This mechanism allows us to push security policies, VLAN assignments, and ACLs directly 
+to the edge node and stopping unauthorized threat before they can move into the network. 
+00:03:27 Speaker 1 
+Port enforcement modes. 
+00:03:29 Speaker 1 
+There are three modes of port enforcement. 
+00:03:31 Speaker 1 
+Monitor mode, low impact mode and closed mode. 
+00:03:35 Speaker 1 
+Monitor mode allows all traffic but it still authenticates devices to identify the endpoint. 
+00:03:42 Speaker 1 
+Low impact mode restricts unauthenticated devices to just essential services. 
+00:03:48 Speaker 1 
+and it is achieved by using ACL. 
+00:03:51 Speaker 1 
+close mode blocks all network traffic on a port until the device successfully completes 
+authentication. 
+00:03:59 Speaker 1 
+Let's look at the mode in mode depth. 
+00:04:03 Speaker 1 
+Monitor mode. 
+00:04:05 Speaker 1
+
+--- PAGE 5 ---
+Cisco Conﬁdential 
+Monitor mode serves as our safety net during deployment. 
+00:04:09 Speaker 1 
+It allows us to observe network behavior without risking connectivity outages. 
+00:04:14 Speaker 1 
+In this phase, the system evaluates authentication requests and logs policy matches, but it 
+never blocks a device from accessing the network. 
+00:04:23 Speaker 1 
+We use this mode to baseline device behavior and validate the certiﬁcate and 
+conﬁgurations are correct before moving into full enforcement. 
+00:04:33 Speaker 1 
+Essentially, it provides the visibility we need to ensure a seamless transaction to a securer 
+environment. 
+00:04:42 Speaker 1 
+Low impact mode serves as a strategic middle ground between monitor and closed mode. 
+00:04:49 Speaker 1 
+It allows us to initiate enforcement without risking a total outage. 
+00:04:54 Speaker 1 
+By utilizing pre-auth ACLs, we ensure that critical services like DHCP and DNS remain 
+functional while restricting broader access until the user authenticates. 
+00:05:05 Speaker 1 
+This approach minimizes user disruption during granular rollouts, balancing tight security 
+with seamless experience. 
+00:05:13 Speaker 1 
+While it requires more precise ACL conﬁguration than monitor mode, it provides a safe 
+controlled transaction to full enforcement. 
+00:05:24 Speaker 1 
+Closed mode Closed mode represents our most stingent security enforcement. 
+00:05:30 Speaker 1
+
+--- PAGE 6 ---
+Cisco Conﬁdential 
+It acts as a digital gatekeeper for the network. 
+00:05:33 Speaker 1 
+Unlike other modes, it denies all traffic, including basic connectivity, until a device 
+successfully authenticates. 
+00:05:40 Speaker 1 
+This mode ensures that unauthorized devices are blocked instantly and the security 
+policies such as VLAN ACLs are applied before the single packet enters the core. 
+00:05:51 Speaker 1 
+While this maximizes security, we must ensure the endpoints are properly conﬁgured to 
+avoid accidental valid user logouts. 
+00:06:03 Speaker 1 
+How do I choose a port enforcement method? 
+00:06:06 Speaker 1 
+When selecting a port enforcement method, we must balance security against operational 
+stability. 
+00:06:13 Speaker 1 
+We evaluate these six criteria to determine whether a permissive or restrictive approach 
+aligns with security risk tolerance and infrastructure readiness. 
+00:06:23 Speaker 1 
+Criteria being endpoint readiness, network size and complexity, security requirements, 
+user experience, infrastructure readiness, and deployment strategies. 
+00:06:34 Speaker 1 
+Our goal is to implement a strategy that secures the network without disrupting the critical 
+business. 
+00:06:41 Speaker 1 
+We will use these benchmarks to phase our deployment, ensure a seamless transaction 
+00:06:46 Speaker 1 
+To a securer network, EPEEP.
+
+--- PAGE 7 ---
+Cisco Conﬁdential 
+00:06:53 Speaker 1 
+Let's look at step-by-step ﬂow for a device to authenticate via EPEEP. 
+00:06:58 Speaker 1 
+The process begins by a client and an authenticator, in our case of switch, establishing a 
+secure connection to protect our sensitive data like credentials, etc. 
+00:07:10 Speaker 1 
+The supplicant or the user sends the EAPOL start packet towards the switch. 
+00:07:15 Speaker 1 
+The switch sends an EAP request identity. 
+00:07:18 Speaker 1 
+The supplicant then sends the EAP response towards the switch, which is forwarded to the 
+RADIUS server ICE as a RADIUS access request. 
+00:07:28 Speaker 1 
+The ICE responds with an access challenge. 
+00:07:30 Speaker 1 
+This back and forth access request and access challenge keep happening unless ICE gets 
+the entire data. 
+00:07:37 Speaker 1 
+Once ICE has the entire data and it validates the authentication, it sends an radius access 
+accept. 
+00:07:45 Speaker 1 
+This access accept will then be translated to EAP success by the switch and the supplicant 
+is given network access. 
+00:07:55 Speaker 1 
+Supplicant conﬁguration. 
+00:07:57 Speaker 1 
+In our case, we will take Windows PC as an example.
+
+--- PAGE 8 ---
+Cisco Conﬁdential 
+00:08:04 Speaker 1 
+To enable Wired AutoConﬁg service, open the Run dialog box from your Start menu and 
+enter services.mbse. 
+00:08:12 Speaker 1 
+Locate the Wired AutoConﬁg service in the list. 
+00:08:14 Speaker 1 
+Right-click and select Start. 
+00:08:17 Speaker 1 
+Ensure that the startup type is set to automatic so that the service remains active even 
+after a reboot. 
+00:08:28 Speaker 1 
+Under Ethernet Interface, right-click and select Properties. 
+00:08:32 Speaker 1 
+To access the Authentication tab, you must ﬁrst ensure that the Wired Auto Conﬁg service 
+is active, as said in the previous slide. 
+00:08:39 Speaker 1 
+If this service is disabled or stopped, the tab will remain hidden from the interface. 
+00:08:46 Speaker 1 
+Authentication Settings 
+00:08:48 Speaker 1 
+Start by enabling .1X on this applicant to activate network access control. 
+00:08:54 Speaker 1 
+Select the authentication method that aligns with your security policies, such as PEAP for 
+password-based access and EAP TLS for certiﬁcate-based security. 
+00:09:03 Speaker 1 
+This decides if the user needs to provide credentials for every session or if the system 
+should remember them for a smoother experience.
+
+--- PAGE 9 ---
+Cisco Conﬁdential 
+00:09:12 Speaker 1 
+Finally, determine if the device should remain connected when connecting to non.1x 
+switches to prevent loss of access. 
+00:09:21 Speaker 1 
+Additional settings we are covering in the next slide. 
+00:09:27 Speaker 1 
+Under additional settings, the save credentials allows us to save password for PEEP, which 
+is generally used for testing in lab, etc. 
+00:09:37 Speaker 1 
+Computer authentication, it's conﬁgured for machine authentication. 
+00:09:40 Speaker 1 
+This ensures that device connects to the network automatically during boot up or user log 
+off. 
+00:09:46 Speaker 1 
+We can identify these by username having host slash and the user authentication is where 
+the user enters his username and password and log ons to the Windows machine and 
+Windows is using the same username and password for getting network access. 
+00:10:06 Speaker 1 
+Peep setting. 
+00:10:07 Speaker 1 
+To ensure a secure connection, we must enable server validation to prevent man-in-the-
+middle attack. 
+00:10:14 Speaker 1 
+Specify or select the ICE certiﬁcate from the trusted list to verify the server identity. 
+00:10:20 Speaker 1 
+To conﬁgure an inner method, you can use either MSHAPv2 or EPTLS accordingly. 
+00:10:27 Speaker 1 
+And this option will allow you to use the same credentials as Windows logon
+
+--- PAGE 10 ---
+Cisco Conﬁdential 
+00:10:32 Speaker 1 
+To get network access on authentication authenticator conﬁguration, we will take Cisco 
+Switch as an example for NAT device to implement centralized authentication. 
+00:10:48 Speaker 1 
+We ﬁrst enable AAA model to unlock necessary frameworks using command AAA new 
+model. 
+00:10:56 Speaker 1 
+We then deﬁne individual servers by specifying their IP address, ports and shared secret 
+within the global conﬁguration. 
+00:11:04 Speaker 1 
+Let's say we have 4 PSN nodes. 
+00:11:06 Speaker 1 
+We will deﬁne four RADIUS servers with the respective IPs. 
+00:11:10 Speaker 1 
+Finally, we organize these servers into server groups. 
+00:11:14 Speaker 1 
+This allows the switch to failover between multiple servers for increasing redundancy and 
+reliability. 
+00:11:23 Speaker 1 
+Method list. 
+00:11:25 Speaker 1 
+These commands establish the code AAA framework for .1x authentication, authorization, 
+and accounting. 
+00:11:31 Speaker 1 
+By deﬁning this method list, we determine whether the switch relies on a global radius pool 
+or a speciﬁc server group for validation. 
+00:11:39 Speaker 1 
+The ﬁrst command AAA authentication .1x default group radius.
+
+--- PAGE 11 ---
+Cisco Conﬁdential 
+00:11:44 Speaker 1 
+uses the RADIUS server deﬁned from the global conﬁguration for authentication. 
+00:11:49 Speaker 1 
+If we need the switch to use a speciﬁc server group, we have to mention the server group 
+name. 
+00:11:54 Speaker 1 
+The authorization command AAA authorization network allows the RADIUS server to push 
+dynamic overrides such as DACLs directly to the switch port. 
+00:12:04 Speaker 1 
+Finally, accounting network start/stop sends accounting information towards the eyes for 
+every start/stop event. 
+00:12:12 Speaker 1 
+The update new info command ensures that server receives real-time accounting updates 
+whenever client attribute has any change. 
+00:12:22 Speaker 1 
+To implement .1x on a Cisco switch, we begin with these essential global conﬁguration 
+commands. 
+00:12:28 Speaker 1 
+First, we enable the authentication framework globally to allow the switch to perform .1x 
+using .1x system auth control command. 
+00:12:37 Speaker 1 
+We then conﬁgure Radius server attributes to ensure the switch sends critical vendor-
+speciﬁc attributes, such as framed IP class attributes, etc., during the authentication and 
+accounting phase. 
+00:12:49 Speaker 1 
+This detailed exchange is vital for Radius server to make accurate policy decisions and 
+maintain precise sessions. 
+00:12:59 Speaker 1 
+Interface level commands.
+
+--- PAGE 12 ---
+Cisco Conﬁdential 
+00:13:01 Speaker 1 
+These commands conﬁgured on the interface will secure the port supporting both data and 
+voice traffic on separate VLANs. 
+00:13:09 Speaker 1 
+The mode access command is used to make the interface on an access port. 
+00:13:14 Speaker 1 
+The mode access VLAN where we can deﬁne the data VLAN and voice access VLAN we can 
+deﬁne the voice VLAN that the user needs to get. 
+00:13:23 Speaker 1 
+The command authentication port control auto will enable.1x on the port. 
+00:13:29 Speaker 1 
+.1x PAU authenticator will put the port in the authenticator mode. 
+00:13:33 Speaker 1 
+The command authentication order and authentication priority are used to set the speciﬁc 
+order and priority that the switch needs to follow during the authentication step. 
+00:13:47 Speaker 1 
+For non-Cisco devices, here is the ﬂow. 
+00:13:50 Speaker 1 
+Enable global AAA and .1x. 
+00:13:53 Speaker 1 
+Conﬁgure interface level .1x. 
+00:13:56 Speaker 1 
+Validate any COV or dynamic authorization support, enable dynamic VLAN or ACL 
+assignments, conﬁrm if EAP and timers are compatible if they are being sent by the RADIUS 
+server, and user veriﬁcation and any debug commands based on the device. 
+00:14:15 Speaker 1 
+Lastly, the authentication server conﬁguration.
+
+--- PAGE 13 ---
+Cisco Conﬁdential 
+00:14:19 Speaker 1 
+In our case, we will use Cisco ICE. 
+00:14:23 Speaker 1 
+To integrate a new network device, navigate to administration menu and select network 
+device and click add. 
+00:14:30 Speaker 1 
+When adding the network device, ensure the name and the IP address are accurately 
+reﬂecting in your network inventory for clear tracking. 
+00:14:38 Speaker 1 
+It is recommended to conﬁgure a range of device IPs where network devices have the same 
+radius key to reduce the NAD count on the huge deployments. 
+00:14:48 Speaker 1 
+Most importantly, verify that the RADIUS shared secret is identical on both ISE and the NAD 
+to prevent authentication failure. 
+00:14:57 Speaker 1 
+This conﬁguration establishes trust relationship that is necessary for secure 
+communication between ISE and the NAD. 
+00:15:07 Speaker 1 
+To conﬁgure authentication security, navigate to Policy > Policy Element Results 
+00:15:13 Speaker 1 
+Authentication and Allowed Protocol section within the ISG UI. 
+00:15:17 Speaker 1 
+Here, you will explicitly deﬁne which EAP method the server accepts. 
+00:15:21 Speaker 1 
+This ensures only approved protocols are used for network authentication. 
+00:15:26 Speaker 1 
+By tightening these settings, you eliminate legacy vulnerabilities and harden your overall 
+authentication process.
+
+--- PAGE 14 ---
+Cisco Conﬁdential 
+00:15:35 Speaker 1 
+To set up user credentials, navigate to Administration menu and select Identity 
+Management. 
+00:15:40 Speaker 1 
+From there, go and click on Identities and then click Add to create a new user proﬁle. 
+00:15:48 Speaker 1 
+This is where you deﬁne the speciﬁc username and password required for the user. 
+00:15:52 Speaker 1 
+Ensure that these credentials align with your security policies before saving the 
+conﬁguration. 
+00:15:59 Speaker 1 
+Identity Source Sequence To conﬁgure on how ICE authenticates user, navigate to Identity 
+Source Sequence menu under Administration. 
+00:16:08 Speaker 1 
+Here, you will deﬁne the speciﬁc order in which the system queries your identity source, 
+such as Active Directory or internal user database, etc. 
+00:16:17 Speaker 1 
+By adding and prioritizing these sources, you ensure the system validates credentials 
+efficiently and accurately. 
+00:16:27 Speaker 1 
+Authentication Policy To conﬁgure your authentication policy, navigate to Policy > Policy 
+Settings menu within your ICE GUI. 
+00:16:35 Speaker 1 
+And click on Add under Authentication Policy section. 
+00:16:39 Speaker 1 
+Start by assigning a clear, descriptive rule name to ensure easy management and auditing. 
+00:16:45 Speaker 1 
+Next, deﬁne the rule condition to specify exactly which traffic or user this policy applies to.
+
+--- PAGE 15 ---
+Cisco Conﬁdential 
+00:16:52 Speaker 1 
+Finally, establish the identity source to determine the order in which ICE validates 
+credentials against your external database. 
+00:17:02 Speaker 1 
+Authorization Policy To conﬁgure an authorization policy, navigate to Policy, Policy Sets, 
+and under Authorization Policy, select Add. 
+00:17:12 Speaker 1 
+Start by deﬁning a clear rule name to an easy identiﬁcation and auditing. 
+00:17:18 Speaker 1 
+Next, establish a rule condition to determine exactly which user or device triggers this 
+policy. 
+00:17:24 Speaker 1 
+Finally, assign the authorization result to dictate the speciﬁc network access level that the 
+user should get. 
+00:17:33 Speaker 1 
+With this, we ﬁnish the conﬁguration for all the supplicant, network device, and the ISE. 
+00:17:41 Speaker 1 
+We frequently encounter friction when managing how users and device access a network. 
+00:17:46 Speaker 1 
+The core of the issue lies in communication between ISE and the network device. 
+00:17:51 Speaker 1 
+Let's look into a few challenges. 
+00:17:54 Speaker 1 
+First challenge, set secret error. 
+00:17:57 Speaker 1 
+How do I know about a shared secret error? 
+00:18:00 Speaker 1
+
+--- PAGE 16 ---
+Cisco Conﬁdential 
+When a device fails to join the network and we see a shared secret error, this indicates A 
+mismatch between a pre-shared key conﬁgured on the network device and the entry on the 
+ICE. 
+00:18:11 Speaker 1 
+To resolve this, verify the keys are identical on both the ends. 
+00:18:16 Speaker 1 
+Pay close attention to case sensitivity and special characters. 
+00:18:19 Speaker 1 
+Once these credential matches, the device will authenticate successfully and gain network 
+access. 
+00:18:27 Speaker 1 
+Username or password is incorrect Authentication failures are one of the most common 
+hurdles when we onboard devices to the network. 
+00:18:35 Speaker 1 
+When a device fails to connect, we identify the speciﬁc error code to conﬁrm if it's a 
+credential mismatch. 
+00:18:42 Speaker 1 
+To resolve this, verify that the endpoint is using a current valid credentials and that the 
+account has not been blocked or expired. 
+00:18:50 Speaker 1 
+This simple validation step eliminates majority of the connectivity issues. 
+00:18:56 Speaker 1 
+Next, network devices not found error. 
+00:18:59 Speaker 1 
+When a network device fails to connect, the network device not found error typically 
+indicates a conﬁguration gap in the eyes. 
+00:19:07 Speaker 1
+
+--- PAGE 17 ---
+Cisco Conﬁdential 
+This happens when the system does not recognize the authenticator and attempts to 
+facilitate the connection. 
+00:19:12 Speaker 1 
+To resolve this, we must explicitly deﬁne the device as a network device within the ICE. 
+00:19:18 Speaker 1 
+Once conﬁgured, ICE can properly authenticate and communicate with the device. 
+00:19:25 Speaker 1 
+Lastly, supplicants stop responding to ICE. 
+00:19:29 Speaker 1 
+When supplicants stop responding to ICE, we ﬁrst need to identify the root cause through 
+logs and error reports. 
+00:19:35 Speaker 1 
+Start by validating certiﬁcates on both client and the eye side. 
+00:19:42 Speaker 1 
+Next, check the network MTU settings. 
+00:19:45 Speaker 1 
+Fragmentation often breaks certiﬁcate exchange, leading to silent failures. 
+00:19:50 Speaker 1 
+Finally, analyze the network for latency or instability that could cause session timeouts. 
+00:19:59 Speaker 1 
+With this, we conclude the session. 
+00:20:00 Speaker 1 
+Thank you all for your time and attention today. 
+00:20:03 Speaker 1 
+Thank you.
+
+--- PAGE 18 ---
+Cisco Conﬁdential

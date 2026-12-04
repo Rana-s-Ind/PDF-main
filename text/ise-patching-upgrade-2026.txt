@@ -1,0 +1,242 @@
+--- PAGE 1 ---
+ISE Patching & 
+Upgrade
+
+--- PAGE 2 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Patching
+• Cisco releases ISE patches on a semi-regular basis. 
+These patches contain bug fixes and, when 
+necessary, security fixes.
+• To ensure that bug fixes are applied, security 
+vulnerabilities are plugged in, and the solution works 
+seamlessly.
+Why is Patching Needed ?
+
+--- PAGE 3 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Key things to Remember while patching:
+ISE Application Restarts 
+automatically
+Maintenance window
+Patch as per 
+current version. 
+Lower version 
+Patch 
+Lower version 
+Patch 
+PAN pushes 
+patch to all 
+nodes
+Patches are 
+Cumulative
+
+--- PAGE 4 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Patch Installation methods:
+Graphical User Interface (GUI) Command Line Interface (CLI)
+• Installs patch on all nodes in the cluster.
+• Shows patch install status of other nodes.
+• Patch file needs to be on the Admin 
+workstation.
+• Installs patch only on the node where the 
+cmd is run.
+• Shows patch install status in CLI.
+• Needs a repository.
+Install : 
+patch install ise-patchbundle-3.4.0.542-Patch4-
+23101514.SPA.x86_64.tar.gz Repo1
+Remove:
+patch remove ise 4
+
+--- PAGE 5 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Waiting for ISE Application Server to run
+• Ensure that ISE Application Server Service is running post Patching, Upgrading or Installing
+• Command: “Show application status ise”.
+• Log: Check ise-psc.log file to verify the service status.
+
+--- PAGE 6 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade
+• New features & enhancements: Gain improved 
+capabilities and functionality introduced in newer 
+releases..
+• Compatibility: Support newer network devices, 
+operating systems, and integrations
+• Security patches and Bug fixes
+• Lifecycle support: Stay within Cisco’s supported 
+software versions to receive TAC support and 
+updates
+Why is Upgrade Needed ?
+
+--- PAGE 7 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade Journey – 3.4
+
+--- PAGE 8 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+• Check Suggested release
+• Review Compatibility (Hardware, Integrations)
+• Validate Licensing (Cisco ISE Licensing Guide – Cisco) 
+• Review Open Bugs (Bug Search Tool)
+• Detailed recommendations: Engage Cisco CX Services
+ISE Upgrade: Choose your upgrade path
+• Single-Step Upgrade
+Direct upgrade to Cisco ISE, Release 3.4 from below 
+versions only
+Cisco ISE, Release 3.1
+Cisco ISE, Release 3.2
+Cisco ISE, Release 3.3
+• Two-Step Upgrade
+Version earlier than Cisco ISE, Release 3.1, you 
+must first upgrade to one of the releases that 
+are listed and then upgrade to Release 3.4
+3.1 3.4 2.7 3.4
+Validate upgrade path:
+
+--- PAGE 9 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade: Prepare your system for upgrade
+• Install latest patch.
+• Verifies configuration DB is compatible with new 
+version.
+• Provides an estimate for upgrade duration per node.
+• URT  Run Upgrade Readiness Tool(URT) and validate 
+the Data. On Secondary Admin.
+• Command to install the URT: (application install 
+{URT} {Repository})
+• Remove the URT : (application remove urt)
+• Delete expired certificates
+• Purge inactive endpoints and guest accounts.
+• Purge Mnt node operational data using ‘Purge data 
+now’ option.
+• Where ? 
+• ISE GUI: Administration > System > 
+Maintaineance > Operational data purging.
+• CLI: # application configure ise
+• Configurational backup
+• Operational backup (Optional)
+• Network devices, endpoints (.csv)
+• Export certificates
+• Export internal CA certificates from CLI
+• AD , MDM and other similar 
+credentials.
+• Health Check.
+• Disable PAN failover & scheduled 
+backup.
+
+--- PAGE 10 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade: Methods
+Upgrade 
+Methods
+GUI 
+Backup 
+& 
+Restore
+CLI
+• Upgrade Cisco ISE using Backup and 
+Restore Procedure
+• Upgrade a Cisco ISE deployment from GUI 
+(Recommended)
+• Upgrade a Cisco ISE deployment from CLI
+• Two commands available for upgrade 
+through CLI
+• “application upgrade <upgrade 
+bundle name> <repository 
+name>”
+ or 
+• “application upgrade prepare 
+<upgrade bundle name> 
+<repository name>” followed by 
+    “application upgrade proceed”.
+
+--- PAGE 11 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade: Methods Comparison
+Comparison Factors
+Upgrade using GUI 
+(Recommended) (3.2-
+P3)
+Backup and Restore Upgrade using CLI
+Process Type Long Fast Longer
+Administration required Less More More
+Difficulty level Easy Hard Moderate
+VMs Each PSN is upgraded in parallel.
+If there is enough capacity, 
+new VMs can be prestaged 
+and joined immediately to the 
+new PAN.
+Each PSN is upgraded, 
+however, they can be done 
+in parallel.
+Upgrade time Less (because each PSN is upgraded in parallel). Least (because PSNs are imaged with new version instead of being upgraded). Less (because each PSN is upgraded in parallel)
+Personnel required
+Fewer manual interventions 
+are required because the 
+upgrade process is 
+automated.
+Stakeholders from multiple 
+business units transfer 
+configuration settings and 
+operational logs.
+Technical expertise on Cisco 
+ISE is required. 
+Rollback options Easy Difficult (requires reimaging of the nodes) Easy
+
+--- PAGE 12 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade:
+• Full Upgrade (2-Steps)
+ • Split Upgrade (5-Steps)
+
+--- PAGE 13 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade: New Split upgrade
+• From ISE 3.3 and 3.2 P3
+• Nodes are now upgraded in Iterations
+• Iterations can contain 15 nodes!
+• Upgraded configuration is copied from SPAN
+to other nodes
+• Can install patch during the upgrade
+• Includes common Pre-Checks!
+• Starting 3.2 P3 the new split upgrade replaced the 
+old split upgrade leaving two options only: Full 
+upgrade and New Split.
+
+--- PAGE 14 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+info:[application:install:upgrade:preinstall.sh] STEP 0: Running pre-checks
+info:[application:operation:preinstall.sh] STEP 1: Stopping ISE application...
+info:[application:operation:preinstall.sh] STEP 2: Verifying files in bundle...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 3: Validating data before upgrade...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 4: De-registering node from current deployment.
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 5: Taking backup of the configuration data...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 6: Registering this node to primary  of new deployment...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 7: Downloading configuration data from primary  of new 
+deployment...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 8: Importing configuration data...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 9: Running ISE configuration data upgrade for node specific data...
+info:[application:operation:isedbupgrade-newmodel.sh] STEP 10: Running ISE M&T database upgrade...
+info:[application:install:upgrade:post-osupgrade.sh] POST ADEOS UPGRADE STEP 1: Upgrading Identity Services Engine 
+software... 
+info:[application:operation:post-osupgrade.sh] POST ADEOS UPGRADE STEP 2: Importing upgraded data to 64 bit database...
+Search for this string to ensure that the upgrade is successful: 
+Upgrade of Identity Services Engine completed successfully.
+Command: show logging system ade/ADE.log tail | include STEP
+Monitor Upgrade:
+
+--- PAGE 15 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+ISE Upgrade: Install latest patch of current release
+• Convert To New License Types.(If upgrading from a version lower then 3.0)
+• Re-Join Active Directory
+• Reverse DNS Lookup
+• Restore Certificates
+• Upgrade Profiler Feed Service
+ISE Upgrade: Perform Post Upgrade Task
+• Graphical User Interface (GUI)
+• Command Line Interface (CLI)
+
+--- PAGE 16 ---

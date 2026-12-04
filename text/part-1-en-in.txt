@@ -1,0 +1,410 @@
+--- PAGE 1 ---
+Cisco Conﬁdential 
+Audio ﬁle 
+PART 1.mp4 
+Transcript 
+00:00:01 Speaker 1 
+Hello, my name is Manjunath. 
+00:00:02 Speaker 1 
+I am technical leader with the Cisco AAA tag team. 
+00:00:07 Speaker 1 
+Today we are going to quickly discuss about IS patching and upgrade. 
+00:00:13 Speaker 1 
+Now why is patching needed? 
+00:00:17 Speaker 1 
+Now patching actually is something that is released on a semi regular basis. 
+00:00:22 Speaker 1 
+These patches contains bug ﬁxes and necessary security ﬁxes and vulnerability ﬁxes. 
+00:00:29 Speaker 1 
+That comes with the security ﬁxes as well. 
+00:00:32 Speaker 1 
+Now, it's important that you always keep your server, I server, updated with the latest patch, 
+which is available with that particular version. 
+00:00:43 Speaker 1 
+Right now, this ensures that bug ﬁxes are applied, security vulnerabilities are plugged in, 
+and the solution works seamlessly. 
+00:00:51 Speaker 1 
+Now, these are some of the reasons why patching is needed.
+
+--- PAGE 2 ---
+Cisco Conﬁdential 
+00:00:56 Speaker 1 
+Now, as you plan to install patches in your ICE server, there are some key things which you 
+should remember. 
+00:01:05 Speaker 1 
+The ﬁrst important thing to remember is the application, the ICE application service on the 
+server restarts after you install the patch automatically. 
+00:01:17 Speaker 1 
+So once the patches are installed on the ICE node, the node restarts, the application server 
+service restarts. 
+00:01:24 Speaker 1 
+So this is something 
+00:01:25 Speaker 1 
+that you should remember. 
+00:01:29 Speaker 1 
+The second option is maintenance window is needed, right? 
+00:01:32 Speaker 1 
+Because the application server service restarts, a maintenance window might be required 
+because let's say you are installing the patch on the primary admin of the node. 
+00:01:42 Speaker 1 
+The primary admin is going to restart once the patch is installed, right? 
+00:01:46 Speaker 1 
+And hence it's important. 
+00:01:49 Speaker 1 
+that you take a maintenance window for that. 
+00:01:52 Speaker 1 
+The third one is the PAN pushes patches to all nodes. 
+00:01:56 Speaker 1
+
+--- PAGE 3 ---
+Cisco Conﬁdential 
+Now there are two methods to install patches on the ICE cluster, which we are going to 
+discuss in the next slide. 
+00:02:03 Speaker 1 
+However, the most important thing is if you are going to use one of the methods for 
+installing patches, the patch 
+00:02:11 Speaker 1 
+installation is initiated from the primary admin and then the primary admin pushes that 
+patch to all the other nodes in the cluster automatically. 
+00:02:21 Speaker 1 
+That's the point that we are making here so that you remember it. 
+00:02:28 Speaker 1 
+The 4th one is patch per current version, right? 
+00:02:34 Speaker 1 
+For example, now if you have ice, if you have ice cluster running version 3.2, then you 
+should be installing patches which are available for ice version 3.2. 
+00:02:46 Speaker 1 
+You cannot install patches of let's say 3.3, 3.4 or even the lower level patches 3.0, 3.1 on 
+ice version which is running 3.2. 
+00:02:56 Speaker 1 
+So the patch. 
+00:02:58 Speaker 1 
+should be of that particular version that you're installing. 
+00:03:04 Speaker 1 
+Lower version patches. 
+00:03:05 Speaker 1 
+Now let's say you are running ICE version 3.2 and the ICE version 3.2 has, let's say 10 
+patches, right? 
+00:03:13 Speaker 1
+
+--- PAGE 4 ---
+Cisco Conﬁdential 
+So it's not required that you install each and every patch that is there. 
+00:03:20 Speaker 1 
+You just have to install 
+00:03:24 Speaker 1 
+the latest patch which is available for that version. 
+00:03:26 Speaker 1 
+So let's say if a version has 10 patches and the 10th one is the one which is the latest one, 
+then you only install that patch. 
+00:03:34 Speaker 1 
+That's more or less our last point as well because the patches are cumulative. 
+00:03:41 Speaker 1 
+For example, the 10th patch would have all the ﬁxes 
+00:03:47 Speaker 1 
+security ﬁxes, vulnerability ﬁxes, feature ﬁxes, whatever that is there, which was released, 
+let's say in patch 1 to 9. 
+00:03:56 Speaker 1 
+And hence you don't have to install patch 1 to 9. 
+00:03:59 Speaker 1 
+You can directly install patch 10 because the patches are cumulative. 
+00:04:09 Speaker 1 
+Patch installation methods. 
+00:04:10 Speaker 1 
+Now, as I mentioned that there are two methods. 
+00:04:13 Speaker 1 
+to install patch. 
+00:04:14 Speaker 1 
+Now here you can see both the methods.
+
+--- PAGE 5 ---
+Cisco Conﬁdential 
+00:04:16 Speaker 1 
+On the left you see graphical user interface GUI method. 
+00:04:19 Speaker 1 
+On the right you see the command line interface CLI method. 
+00:04:22 Speaker 1 
+As we were discussing in the previous slide, if you use GUI method of installing patches, 
+the patch is initiated. 
+00:04:34 Speaker 1 
+The installation of the patch is initiated from the primary admin. 
+00:04:38 Speaker 1 
+and then the primary admin installs those patch in every other cluster, in every other node 
+in that cluster. 
+00:04:44 Speaker 1 
+That means you don't have to do anything. 
+00:04:47 Speaker 1 
+You just have to initiate the patch installation and the primary admin does everything else 
+automatically. 
+00:04:53 Speaker 1 
+This option is particularly helpful when you don't want to do manual work. 
+00:04:58 Speaker 1 
+Let's say you have taken a maintenance window on a Saturday 
+00:05:03 Speaker 1 
+evening, you probably don't want to sit throughout the evening installing patches, so you 
+initiate patch installation using the GI method. 
+00:05:12 Speaker 1 
+It does patch installation automatically. 
+00:05:16 Speaker 1
+
+--- PAGE 6 ---
+Cisco Conﬁdential 
+You can probably periodically come back and just check the status of the patch 
+installation. 
+00:05:22 Speaker 1 
+So this is automatic as I mentioned. 
+00:05:24 Speaker 1 
+However, one key thing to remember is that here the patch needs to be 
+00:05:29 Speaker 1 
+there on the admin's workstation. 
+00:05:33 Speaker 1 
+So the patch should be ﬁrst downloaded from the Cisco site to the workstation and from 
+the workstation you upload it to the primary admin. 
+00:05:43 Speaker 1 
+The primary admin looks into it, checks the patch, then it installs it on itself. 
+00:05:50 Speaker 1 
+It also sends that patching ﬁle to every other node in the cluster and installs it in the other 
+nodes in the cluster automatically. 
+00:05:59 Speaker 1 
+So that's the GUI method for you. 
+00:06:01 Speaker 1 
+On the right, we'll look at the CLI method now. 
+00:06:06 Speaker 1 
+The CLI method is command line interface. 
+00:06:10 Speaker 1 
+Here we go to a particular node, run this command and then the patch gets installed. 
+00:06:16 Speaker 1 
+Otherwise it's pretty much the same as the GUI method. 
+00:06:20 Speaker 1
+
+--- PAGE 7 ---
+Cisco Conﬁdential 
+It's just that you have to do that manual work of running of going into the CLI of each and 
+every node and running this command. 
+00:06:29 Speaker 1 
+And the other key factor is here you cannot upload the patch ﬁle from your workstation to 
+the ICE. 
+00:06:36 Speaker 1 
+You have to move that patch ﬁle into a particular repository. 
+00:06:41 Speaker 1 
+I mean, FTP or SFTP repository, whatever protocol the ICE supports, you have to move that 
+ﬁle to that repository and from that repository install the patch. 
+00:06:54 Speaker 1 
+into the eyes. 
+00:06:55 Speaker 1 
+Now here the key difference is that you are doing it manually. 
+00:06:59 Speaker 1 
+You need to have a repository and patches are not installed automatically. 
+00:07:05 Speaker 1 
+So you have to go to pan, install the patch, then go to the secondary admin, install the 
+patch using the command, then go to each and every other PSN node, let's say in your 
+cluster and then run this command to install the patch right now. 
+00:07:20 Speaker 1 
+the the. 
+00:07:22 Speaker 1 
+Important thing here is look at the command which is there in the screenshot patch install, 
+then the patch name and then the repository name right now in both in in in CLI method. 
+00:07:39 Speaker 1 
+I mean it's it's always important that you patch one node at a time. 
+00:07:43 Speaker 1
+
+--- PAGE 8 ---
+Cisco Conﬁdential 
+So if you're gonna use the CLI method, you patch the plan ﬁrst, you patch the 
+00:07:48 Speaker 1 
+the secondary admin and then you patch the PSNs one by one. 
+00:07:53 Speaker 1 
+Or you can have, let's say, pairs of two and install the patch. 
+00:07:57 Speaker 1 
+I mean, there is no hard and fast rule on how many PSN nodes you can install patches. 
+00:08:03 Speaker 1 
+You can do them simultaneously as well. 
+00:08:06 Speaker 1 
+But then if you use the GUI method, the PAN gets installed patched ﬁrst and then the 
+secondary admin and then the PSN one by one. 
+00:08:15 Speaker 1 
+So probably you want to follow the same method if you're using CLI as well. 
+00:08:19 Speaker 1 
+However, if you want to do the patching faster, you can maybe install PAN, SAN and then 
+two PSNs at a time, which makes the patching faster. 
+00:08:33 Speaker 1 
+And that's the difference. 
+00:08:35 Speaker 1 
+If you look at the last command in there in the right hand side, the CLI method, the remove 
+patch remove 
+00:08:43 Speaker 1 
+This talks about, I mean this is the command to uninstall a patch. 
+00:08:47 Speaker 1 
+OK. 
+00:08:49 Speaker 1
+
+--- PAGE 9 ---
+Cisco Conﬁdential 
+And let's go to the next slide. 
+00:08:51 Speaker 1 
+Now, as we mentioned, right, I mean in our previous slide we discussed that the 
+application server service restarts when you install patch and while it's restarting, you can 
+actually run this command to check what is the status of the. 
+00:09:07 Speaker 1 
+of the application server. 
+00:09:09 Speaker 1 
+I mean, you can run show application status ice command. 
+00:09:12 Speaker 1 
+It tells you whether the application server service is running or is in initializing state or stop 
+state. 
+00:09:18 Speaker 1 
+However, if you really want to look into the logs in terms of what's going on with the 
+application server service, then you can run this command show logging application ice 
+pac detail include application service. 
+00:09:28 Speaker 1 
+And this is one of the outputs that you will see. 
+00:09:31 Speaker 1 
+Now, very important thing, the patching takes 
+00:09:34 Speaker 1 
+approximately 15, 20 minutes to install the patch on one node. 
+00:09:39 Speaker 1 
+And then after that, the application server service on that node is going to restart, which 
+will again take 15, 20 minutes. 
+00:09:46 Speaker 1 
+So roughly installing a patch on a particular node is sort of 30 to 45 minutes of air, right? 
+00:09:55 Speaker 1
+
+--- PAGE 10 ---
+Cisco Conﬁdential 
+That's the time that it takes to install patch on one particular node. 
+00:10:00 Speaker 1 
+So that's patching for us. 
+00:10:02 Speaker 1 
+The reason why we started with patching is one of the preliminary steps that you need to 
+follow or your server should be running is the latest patch before you actually upgrade. 
+00:10:17 Speaker 1 
+So that's why we wanted to cover patching 1st and here is ice patching for us. 
+00:10:23 Speaker 1 
+Alright, let's look into ICE upgrade right now. 
+00:10:26 Speaker 1 
+First and foremost, the patching is different and ICE upgrade is different. 
+00:10:32 Speaker 1 
+Patching means 3.2 version. 
+00:10:35 Speaker 1 
+If your ICE version is 3.2, let's say there are ﬁve patches available for this version in the 
+Cisco side, then you are installing patch of 3.2. 
+00:10:45 Speaker 1 
+on your 3.2 cluster. 
+00:10:47 Speaker 1 
+ICE upgrade is different. 
+00:10:48 Speaker 1 
+Here you are literally upgrading your ICE version, let's say from your current version 3.2 to 
+3.5 or 3.4. 
+00:10:57 Speaker 1 
+So this is called upgrade. 
+00:10:59 Speaker 1
+
+--- PAGE 11 ---
+Cisco Conﬁdential 
+A major version upgrade is called upgrade. 
+00:11:03 Speaker 1 
+A patch installation is called patching. 
+00:11:06 Speaker 1 
+Now, why is upgrade needed? 
+00:11:08 Speaker 1 
+Upgrade is needed because there are new features, enhancements which are introduced in 
+the newer versions. 
+00:11:13 Speaker 1 
+There are compatibility features which are added, that is support to a newer network device 
+version, et cetera, et cetera. 
+00:11:23 Speaker 1 
+Security patches, many times, vulnerabilities, all these also go as part of ﬁxes for 
+vulnerabilities, all these goes as part of 
+00:11:33 Speaker 1 
+A ﬁxing the upgrade in the newer version and then lifecycle support as we release newer 
+versions of IS. 
+00:11:40 Speaker 1 
+The older versions become end of support and sale and hence upgrade is needed. 
+00:11:45 Speaker 1 
+So these are some of the reasons why upgrade. 
+00:11:49 Speaker 1 
+The next slide talks about the upgrade journey. 
+00:11:51 Speaker 1 
+Here we are looking into a document which talks about. 
+00:11:56 Speaker 1 
+steps that you need to follow to upgrade to 3.4, right?
+
+--- PAGE 12 ---
+Cisco Conﬁdential 
+00:12:00 Speaker 1 
+So let's say if you want to upgrade from 3.0 to 3.4, then you should actually go to the Cisco 
+website, search the upgrade guide for 3.4, right? 
+00:12:11 Speaker 1 
+Because when you are going to upgrade to 3.4, the 3.4 document will tell you what is the 
+process, what are the things that you need to follow to upgrade to that version, right? 
+00:12:21 Speaker 1 
+So 
+00:12:22 Speaker 1 
+Here in our example, we are looking at the upgrade journey guide of 3.4. 
+00:12:26 Speaker 1 
+There are ﬁve steps. 
+00:12:28 Speaker 1 
+Choosing the upgrade part, prepare your system for upgrade, perform the upgrade, install 
+latest patches of your current release, and then perform post upgrade task. 
+00:12:39 Speaker 1 
+Now under step three, that is perform the upgrade, you have 3 methods right at the bottom. 
+00:12:45 Speaker 1 
+These 3 methods talk about the three upgrade methods which are available. 
+00:12:49 Speaker 1 
+Just like patching, 
+00:12:51 Speaker 1 
+We had GUI and CLI there. 
+00:12:52 Speaker 1 
+We have GUI and CLI over here as well. 
+00:12:55 Speaker 1 
+And then the third option is upgrade using backup restore method.
+
+--- PAGE 13 ---
+Cisco Conﬁdential 
+00:13:00 Speaker 1 
+Now in the previous versions, previous guides, the upgrade using backup restore used to be 
+the recommended method by Cisco. 
+00:13:08 Speaker 1 
+But now with a lot of improvements in the GUI method, the recommended method is GUI. 
+00:13:13 Speaker 1 
+So this is the. 
+00:13:15 Speaker 1 
+This is sort of the complete idea of what all is involved when you plan to do an upgrade to 
+3.4. 
+00:13:25 Speaker 1 
+Similar sort of guide is available for every version in this Cisco site. 
+00:13:32 Speaker 1 
+OK, now I subgrade choose your upgrade path. 
+00:13:37 Speaker 1 
+The most important thing is when you plan to do an upgrade, let's say you are at 3.0 and you 
+want to upgrade. 
+00:13:44 Speaker 1 
+It's important that you select the right version to upgrade to. 
+00:13:48 Speaker 1 
+Now, how do you select that? 
+00:13:51 Speaker 1 
+If you go to the Cisco site ice download page, you'll see that there are a bunch of ice 
+versions which are available on the left and there will be one particular version which will 
+have a golden star next to it. 
+00:14:02 Speaker 1 
+The golden star represents that this is the recommended version by Cisco at the moment.
+
+--- PAGE 14 ---
+Cisco Conﬁdential 
+00:14:07 Speaker 1 
+If you are planning to install a new Cisco IS or upgrade Cisco IS to that version. 
+00:14:13 Speaker 1 
+OK, so make sure that you go and check what is the golden star version and plan to upgrade 
+to that particular version. 
+00:14:20 Speaker 1 
+The second point is review compatibility now hardware integration wise now many a times. 
+00:14:27 Speaker 1 
+There are particular versions of IS which needs X amount of RAM, X amount of CPU, X 
+amount of disk space. 
+00:14:35 Speaker 1 
+So let's say you are in an older version of IS and if you're planning to upgrade to 3.4, make 
+sure that you go to the 3.4 upgrade guide, admin guide and check what is the minimum 
+hardware or virtual requirement, RAM, CPU, disk space required for that particular version 
+and make sure that your current resources which are there 
+00:14:57 Speaker 1 
+which are with you at the moment to

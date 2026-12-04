@@ -1,0 +1,221 @@
+--- PAGE 1 ---
+ISE Wireless Access
+Pavithra G
+Nov 2026
+
+--- PAGE 2 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Agenda 01 Overview of Network Access
+02
+Authenticator Configuration 03
+Supplicant Configuration
+04 Authentication Server Configuration
+
+--- PAGE 3 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Overview of Network Access
+What is Network access?
+Network Access is the process of 
+connecting a device to the network and 
+enforcing who can connect, how they 
+connect and what they access
+
+--- PAGE 4 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview:  Types of Network Access
+Network Access Types
+Wired Solutions Wireless Solutions
+
+--- PAGE 5 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Network Access Overview : Wireless Solutions
+What is Wireless Solution 
+& why do we need it?
+• Network Connection using radio waves
+• Devices connect via Wi-Fi access points 
+• Provides mobility and convenience for users 
+• Common in offices data centers & Industrial networks
+• Users can move freely without losing connectivity 
+• Easy to add new devices without running cables
+• Less cabling and easier deployment 
+• Ideal for crowded environments
+
+--- PAGE 6 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Design Decisions: SSID considerations
+How do I choose SSID for 
+my network?
+• Purpose of the SSID
+• Limit the number of SSIDs
+• Determine security requirements 
+• Roaming & connectivity needs 
+• Network Segmentation / VLAN Strategy
+• Authentication method
+• Regulatory & compliance requirements
+
+--- PAGE 7 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Design Decisions: SSID considerations
+What are different types 
+of SSIDs?
+• Open SSID
+• PSK SSID (Pre-shared key/WPA2/WPA3)
+• iPSK SSID (Individual PSK)
+• Dot1x SSID
+
+--- PAGE 8 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+802.1x : EAP-PEAP
+Supplicant Authenticator Authentication server
+EAPoL-Start
+EAP Request Identity
+EAP response Identity
+EAP request PEAP
+RADIUS Access Request
+RADIUS Access Challenge
+EAP response PEAP RADIUS Access Request
+RADIUS Access AcceptEAP Success
+
+--- PAGE 9 ---
+Supplicant Configuration
+
+--- PAGE 10 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Enable WLANAutoConfig 
+Start Menu > Run > Services.msc
+
+--- PAGE 11 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Manage Known Network
+Network & internet > Wi-Fi > Manage known Networks > Add network
+
+--- PAGE 12 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Add SSID
+
+--- PAGE 13 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+Set Security type and EAP Method
+
+--- PAGE 14 ---
+Authenticator Configuration
+
+--- PAGE 15 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Define server
+Configuration > Security > AAA > Server/ Groups > RADIUS > Servers > +Add
+
+--- PAGE 16 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Define Server Group
+Configuration > Security > AAA > Server/ Groups > RADIUS > Servers Group > +Add
+Server group name
+Move the server we created in the 
+list of Assigned Servers
+
+--- PAGE 17 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Define method lists
+Configuration > Security > AAA > AAA Method List > Authentication > +Add
+Method List group name
+Move the server group we 
+created in the list of 
+Assigned Server Groups
+
+--- PAGE 18 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: WLAN Profile Configuration
+Configuration> Tags & Profiles > WLANs > +Add
+
+--- PAGE 19 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: WLAN Profile Configuration
+Select the Method List
+
+--- PAGE 20 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Policy Configuration
+Configuration> Tags & Profiles > Policy > +Add
+
+--- PAGE 21 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Policy Configuration
+Configuration> Tags & Profiles > Policy > select policy > Access Policies
+Select ACL that should be 
+applied on the client
+Select Vlan for the Client
+
+--- PAGE 22 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+9800 WLC: Tag Configuration
+Configuration> Tags & Profiles > Tags > +Add
+Select the created WLAN Profile and Policy
+
+--- PAGE 23 ---
+Authentication Server Configuration
+
+--- PAGE 24 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE : Define the authenticator (NAD)
+ISE GUI > Administration > Network devices > Click, add and complete the required information 
+Device Name
+Device IP and mask
+Radius Shared Key (must match on the NAD 
+end configuration
+
+--- PAGE 25 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Define allowed protocols for EAP
+ISE GUI > Policy >Policy Elements > Results > Authentication > Allowed Protocols
+
+--- PAGE 26 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Define User Credentials
+ISE GUI > Administration > Identity Management > Identities >Add
+
+--- PAGE 27 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Identity source Sequence
+ISE GUI > Administration > Identity Management > Identity Source Sequence >Add
+
+--- PAGE 28 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Authentication Policy
+ISE GUI > Policy > Policy Sets > Authentication Policy>Add
+Rule Name Rule Condition Identity Source Sequence
+
+--- PAGE 29 ---
+© 2026 Cisco and/or its affiliates. All rights reserved.
+Cisco Confidential
+ISE: Authorization Policy
+ISE GUI > Policy > Policy Sets > Authorization Policy>Add
+Rule Name Rule Condition Authorization Result
+
+--- PAGE 30 ---
+Thank you
+
+--- PAGE 31 ---

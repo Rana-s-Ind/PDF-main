@@ -1,0 +1,356 @@
+--- PAGE 1 ---
+Cisco Conﬁdential 
+Audio ﬁle 
+ISE Wireless Access_BBT 1.mp4 
+Transcript 
+00:00:01 Speaker 1 
+Good day everyone. 
+00:00:03 Speaker 1 
+I am Pavitra Ji and today I will guide you through the implementation of ICE Wireless 
+Access. 
+00:00:11 Speaker 1 
+Agenda. 
+00:00:12 Speaker 1 
+Today we will walk through the end-to-end process of securing network access. 
+00:00:16 Speaker 1 
+We will start with a high-level overview before diving into speciﬁc conﬁgurations for 
+supplicant authenticator and authentication server. 
+00:00:24 Speaker 1 
+By the end of this session, you will understand how these three components integrate to 
+validate identity and grant secure access. 
+00:00:31 Speaker 1 
+Let's get started. 
+00:00:34 Speaker 1 
+Overview of networks. 
+00:00:37 Speaker 1 
+What is network access? 
+00:00:38 Speaker 1
+
+--- PAGE 2 ---
+Cisco Conﬁdential 
+At its core, network access is the gateway between a user's device and our digital 
+infrastructure. 
+00:00:45 Speaker 1 
+We focus on three critical pillars. 
+00:00:47 Speaker 1 
+Verifying identity, validating the connection method, and restricting access to speciﬁc 
+resources based on the user role. 
+00:00:55 Speaker 1 
+This ensures that only authorized users reach the data that they need. 
+00:01:02 Speaker 1 
+Type of network access. 
+00:01:03 Speaker 1 
+We will now examine the primary method users use to connect to our network 
+infrastructure. 
+00:01:09 Speaker 1 
+There are two primary methods, wired solutions and wireless solutions. 
+00:01:13 Speaker 1 
+While wired connections provide the highest stability and security for ﬁxed workstations, 
+our wireless and remote access protocol ensures ﬂexibility for a mobile workforce. 
+00:01:24 Speaker 1 
+I will walk you through the wireless solutions in this session. 
+00:01:31 Speaker 1 
+What is wireless solution and why do we need it? 
+00:01:34 Speaker 1 
+Wireless solution leverages radio waves to connect devices via secure access points. 
+00:01:40 Speaker 1 
+This removes the physical constraint of traditional wires.
+
+--- PAGE 3 ---
+Cisco Conﬁdential 
+00:01:43 Speaker 1 
+This infrastructure is critical for modern offices and industrial sites because it grants users 
+total mobility and seamless connectivity. 
+00:01:51 Speaker 1 
+By eliminating the need for extensive wiring, we can deploy network faster and scale our 
+device capacity with minimum overhead. 
+00:01:59 Speaker 1 
+This approach ensures a ﬂexible, high-density environment that adapts to our operational 
+needs. 
+00:02:08 Speaker 1 
+SSID Consideration How do I choose SSID for my network? 
+00:02:13 Speaker 1 
+When selecting your SSID, prioritize efficiency over convenience to avoid unnecessary 
+airtime conjunction. 
+00:02:20 Speaker 1 
+Start by aligning your SSID count with your VLAN strategically. 
+00:02:24 Speaker 1 
+Evaluate your authentication method and compliance needs early to determine if you 
+require separate broadcast names for guest versus corporate SSIDs. 
+00:02:33 Speaker 1 
+Ultimately, the goal is to balance seamless roaming and connectivity within a lean, secure 
+wireless footprint. 
+00:02:44 Speaker 1 
+What are different types of SSID? 
+00:02:47 Speaker 1 
+There are four SSID types: Open, PSK, IPSK and .1X SSID. 
+00:02:53 Speaker 1 
+While Open and PSK network offer simplicity,
+
+--- PAGE 4 ---
+Cisco Conﬁdential 
+00:02:57 Speaker 1 
+They create signiﬁcant vulnerabilities in professional setup. 
+00:03:01 Speaker 1 
+For higher security, we recommend IPSK for IoT devices and.onex for corporate assets to 
+ensure granular access control for individuals. 
+00:03:10 Speaker 1 
+Our goal is to match the authentication method to the speciﬁc risk proﬁle of the user 
+group.onex ﬂow. 
+00:03:19 Speaker 1 
+This slide outlines the step-by-step handshake required for a device to authenticate via 
+E P P.  
+00:03:26 Speaker 1 
+The process begins with the client sending a EAPPOL packet towards the authenticator, in 
+our case the WLC. 
+00:03:34 Speaker 1 
+The authenticator responds with an EAP request identity. 
+00:03:38 Speaker 1 
+The client then starts an EAP response identity packet, which is then converted by the WLC 
+as an RADIUS access request, which is sent towards the ISE. 
+00:03:49 Speaker 1 
+The ICE responds with an access challenge. 
+00:03:52 Speaker 1 
+This back and forth communication happens. 
+00:03:54 Speaker 1 
+Once the server validates the credentials through a series of challenges and responses, it 
+issues an access accept. 
+00:04:02 Speaker 1
+
+--- PAGE 5 ---
+Cisco Conﬁdential 
+The sequence ensures that only authorized users gain entry to the network through a 
+secure encrypted tunnel. 
+00:04:11 Speaker 1 
+Let's look at supplicant site conﬁguration. 
+00:04:14 Speaker 1 
+We take a Windows PC as an example. 
+00:04:17 Speaker 1 
+The similar conﬁguration can be done on other supplicants like Apple devices or Android 
+phones. 
+00:04:25 Speaker 1 
+Enable WLAN AutoConﬁg. 
+00:04:27 Speaker 1 
+To ensure your device can detect and connect to wireless network, we must verify that the 
+WLAN AutoConﬁg service is active. 
+00:04:34 Speaker 1 
+Open the services console via the run command to locate the speciﬁc process. 
+00:04:39 Speaker 1 
+Once found, conﬁrm the status is set to running and the startup type is set to automatic. 
+00:04:47 Speaker 1 
+Manage the known networks. 
+00:04:50 Speaker 1 
+To add a new connection, navigate to Network and Internet Settings and select Wi-Fi. 
+00:04:54 Speaker 1 
+From there, open Manage Known Networks menu and select Add Network. 
+00:04:59 Speaker 1 
+This process allows you to manually conﬁgure a connection for networks. 
+00:05:03 Speaker 1
+
+--- PAGE 6 ---
+Cisco Conﬁdential 
+Once you enter the network name and security credentials, the device will automatically 
+connect whenever it is in range. 
+00:05:12 Speaker 1 
+Adding SSID For adding the SSID, click on the Add Network. 
+00:05:18 Speaker 1 
+Once you get the next dialog box, enter the network name and the security type. 
+00:05:24 Speaker 1 
+Setting security type and APE methods. 
+00:05:27 Speaker 1 
+We can set the security type that supports EAP such as WAP3 Enterprise AES, etc. 
+00:05:33 Speaker 1 
+Then the next dialog box appears. 
+00:05:35 Speaker 1 
+Here we can select the EAP method such as PEAP for password-based authentication and 
+EAP TLS for certiﬁcate-based authentication. 
+00:05:43 Speaker 1 
+Also, we can add the respective trusted certiﬁcates, in our case the IS certiﬁcates on the 
+device and map it here. 
+00:05:54 Speaker 1 
+Authenticator Conﬁguration We will take Cisco 9800 WLC for reference. 
+00:06:01 Speaker 1 
+Deﬁning Servers To conﬁgure your RADIUS server, navigate to Security menu and select 
+AAA. 
+00:06:08 Speaker 1 
+From there, click on Server Group, RADIUS section and click Add. 
+00:06:13 Speaker 1 
+Enter the server name, server IP and the key.
+
+--- PAGE 7 ---
+Cisco Conﬁdential 
+00:06:17 Speaker 1 
+Ensure that you have the shared secret and the server IP address ready to complete this 
+step. 
+00:06:23 Speaker 1 
+In case you need change of authorization, enable the COA support. 
+00:06:29 Speaker 1 
+Deﬁne a Server Group To deﬁne a server group, navigate to Radius > Server Group menu 
+under Security > AAA. 
+00:06:37 Speaker 1 
+Assign a name to the group to ensure easy identiﬁcation for further steps. 
+00:06:41 Speaker 1 
+Finally, move your previously created servers into the assigned server list to activate it 
+within this group. 
+00:06:48 Speaker 1 
+The order of the server will be the order that the WLC will use during the authentication. 
+00:06:55 Speaker 1 
+Deﬁning Method List To deﬁne your method list, navigate to AAA Method List section under 
+Security AAA. 
+00:07:02 Speaker 1 
+Here you will create an authentication method list by assigning a unique method list name. 
+00:07:09 Speaker 1 
+Finally, move your previously conﬁgured server group into the Assigned Server Group 
+column to establish the authentication priority. 
+00:07:16 Speaker 1 
+This step ensures the WLC knows exactly which server to query when validating user 
+credentials. 
+00:07:27 Speaker 1 
+To conﬁgure your DoubleLearn proﬁle on 9800WLC, navigate to Tags and Proﬁle menu.
+
+--- PAGE 8 ---
+Cisco Conﬁdential 
+00:07:33 Speaker 1 
+From there, select WLANs and click Add to create a new proﬁle. 
+00:07:37 Speaker 1 
+This is where you deﬁne the speciﬁc SSID and security parameters that will govern your 
+wireless network behavior. 
+00:07:44 Speaker 1 
+Conﬁgure the proﬁle name, SSID name, etc. 
+00:07:48 Speaker 1 
+Once conﬁgured, these proﬁles can be mapped to speciﬁc policy tag for deployment. 
+00:07:56 Speaker 1 
+Under Security tab, select your Layer 2 policy. 
+00:07:59 Speaker 1 
+Now, we will walk through the method list selection process. 
+00:08:02 Speaker 1 
+This step is critical because it deﬁnes exactly how the WLC handles authentication and 
+authorization. 
+00:08:08 Speaker 1 
+Click Replay to get the authentication list drop-down. 
+00:08:12 Speaker 1 
+Choose the method list that aligns with your speciﬁc security requirements to ensure 
+seamless network access. 
+00:08:21 Speaker 1 
+To conﬁgure a new policy on 9800 WLC, navigate to the Tags and Proﬁle menu. 
+00:08:27 Speaker 1 
+From there, select the policy and click Add to deﬁne your speciﬁc policy proﬁle. 
+00:08:32 Speaker 1
+
+--- PAGE 9 ---
+Cisco Conﬁdential 
+This process allows you to map your user role to the appropriate network permission and 
+security settings. 
+00:08:38 Speaker 1 
+Once deﬁned, you can apply this policy to your rest of the conﬁguration tag. 
+00:08:46 Speaker 1 
+Under Policy Proﬁle, navigate to Access Policies. 
+00:08:50 Speaker 1 
+From here, you will assign the appropriate ACL to manage and restrict client traffic based 
+on your security requirement. 
+00:08:57 Speaker 1 
+Finally, map the client to the correct VLAN to ensure proper network segmentation and 
+connectivity. 
+00:09:03 Speaker 1 
+This process ensures that every client connecting to the SSID receives the intended 
+security and network permissions. 
+00:09:11 Speaker 1 
+Tab conﬁgurations. 
+00:09:13 Speaker 1 
+To conﬁgure tag, navigate to tags proﬁle menu and select add under the tag section. 
+00:09:19 Speaker 1 
+From here, you will link the speciﬁc VLAN proﬁle and policy proﬁle you previously created. 
+00:09:26 Speaker 1 
+This step is critical as it binds your network setting and security policy to physical access 
+points. 
+00:09:32 Speaker 1 
+Once saved, the WLC will push these conﬁgurations to all the associated devices. 
+00:09:40 Speaker 1
+
+--- PAGE 10 ---
+Cisco Conﬁdential 
+Authentication server conﬁguration. 
+00:09:42 Speaker 1 
+We will use Cisco Eyes here. 
+00:09:48 Speaker 1 
+Firstly, deﬁning the Authenticator NAT. 
+00:09:51 Speaker 1 
+To onboard a new network device, navigate to Administration menu and select NAT 
+devices. 
+00:09:56 Speaker 1 
+When adding the device, ensure the name and the IP address are accurately reﬂecting your 
+network inventory for clearer tracking. 
+00:10:04 Speaker 1 
+Most importantly, verify that the shared secret matches exactly on both ISE and NAD to 
+prevent authentication failure. 
+00:10:11 Speaker 1 
+This step establishes the trust relationship necessary for all future policy enforcement. 
+00:10:19 Speaker 1 
+Deﬁning Allowed Protocols To conﬁgure which authentication method your network 
+accepts, navigate Allowed Protocol sections under Authentication. 
+00:10:28 Speaker 1 
+Here, you will deﬁne the speciﬁc type permission that your endpoint uses to ensure secure 
+and standardized handshake. 
+00:10:35 Speaker 1 
+Restricting these protocols prevent downgraded attacks and ensure only your approved 
+security standards are used. 
+00:10:42 Speaker 1 
+This step is critical for aligning your authentication policy with overall security user 
+credentials.
+
+--- PAGE 11 ---
+Cisco Conﬁdential 
+00:10:51 Speaker 1 
+To set up your user credentials, navigate to Administration Identity Management. 
+00:10:56 Speaker 1 
+From there, go to the Identity section and click Add to create a new user proﬁle. 
+00:11:01 Speaker 1 
+This is where you deﬁne the speciﬁc username and password used for authentication. 
+00:11:07 Speaker 1 
+Ensure that these credentials follow your organization's security policy before saving the 
+proﬁle. 
+00:11:16 Speaker 1 
+Identity Source Sequence 
+00:11:18 Speaker 1 
+To conﬁgure how ICE authenticates users, navigate to Identity Source Sequence under 
+Identity Management. 
+00:11:25 Speaker 1 
+Here you will deﬁne the speciﬁc order in which ICE queries your identity sources, such as 
+Active Directory or Internal User Database. 
+00:11:34 Speaker 1 
+Use the Add functionality to create a new sequence and prioritize your source to ensure 
+effective authentication. 
+00:11:41 Speaker 1 
+This sequence is critical for determining which identity store takes precedence during the 
+login processes. 
+00:11:52 Speaker 1 
+To conﬁgure your authentication policy, navigate to Policy > Policy Sets and select Add 
+under the Authentication Policy section. 
+00:12:00 Speaker 1 
+Start by assigning a clear, descriptive rule name to ensure easy management.
+
+--- PAGE 12 ---
+Cisco Conﬁdential 
+00:12:06 Speaker 1 
+Deﬁne the rule condition to specify exactly which traffic or user this policy applies to. 
+00:12:12 Speaker 1 
+Finally, establish the identity source sequence to determine the order in which ICE validate 
+credentials against your external databases. 
+00:12:23 Speaker 1 
+Lastly, the authorization proﬁle. 
+00:12:25 Speaker 1 
+To conﬁgure an authorization proﬁle, navigate to Policy, Policy Sets, and select Add. 
+00:12:30 Speaker 1 
+Start by deﬁning a clear rule name to ensure policy is easily identiﬁed for future audits. 
+00:12:35 Speaker 1 
+Next, establish a rule condition to determine exactly which user or device triggers this 
+policy. 
+00:12:41 Speaker 1 
+Finally, assign this authorization result to dictate the speciﬁc level of network access that 
+the user needs to get. 
+00:12:51 Speaker 1 
+This concludes my presentation. 
+00:12:53 Speaker 1 
+I appreciate your time and attention. 
+00:12:54 Speaker 1 
+Thank you.
